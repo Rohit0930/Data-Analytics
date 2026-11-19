@@ -72,6 +72,12 @@ WHERE NOT (prev_arr = 0 AND arr = 0);
 - Check: Opening ARR + New + Upsell − Downsell − Churn = Closing ARR.
 - Cross-sell needs product-level data; at account level it is just upsell.
 
+**Business view (how to explain the snowball):**
+- Opening ARR + New + Upsell + Cross-sell − Downsell − Churn = Closing ARR.
+- NRR = (Opening + Upsell + Cross-sell − Downsell − Churn) / Opening → growth from existing customers.
+- GRR = (Opening − Downsell − Churn) / Opening → retention, ignores expansion, max 100%.
+- Always reconcile the snowball total to the finance closing ARR before publishing.
+
 ---
 
 ## Q3. ROW_NUMBER vs RANK vs DENSE_RANK (Mock 01, 2026-11-19)
@@ -93,3 +99,29 @@ WHERE NOT (prev_arr = 0 AND arr = 0);
 - With a filter of `<= 4`, the difference shows: RANK still 4 rows (it skips 4), DENSE_RANK returns 5.
 - ROW_NUMBER needs a tie-breaker in ORDER BY to be deterministic.
 - Choice is a business question: "exactly 3 customers" → ROW_NUMBER; "everyone in the top 3 revenue values" → DENSE_RANK.
+
+---
+
+## Q4. Did the campaign actually work? (Mock 01, 2026-11-19)
+**Question:** 20% of targeted customers bought during the festive campaign. How do you know it was the campaign and not the festival season?
+
+**My answer:** Hadn't done it in the project, but suggested comparing with eligible customers who weren't targeted. Right idea, lost the thread at the end.
+
+**Model answer:**
+- Before the campaign, randomly keep aside a **holdout (control) group** from the eligible list, e.g. 10%, who don't get the message.
+- Both groups see the same festival season, so the difference between them is the campaign's effect.
+- **Incremental lift** = conversion(targeted) − conversion(control). Example: 20% vs 14% → 6 points of lift, about 43% relative uplift.
+- Also compare revenue per customer, not just conversion.
+- Check the result is statistically significant (chi-square / two-proportion test) and the groups were similar before the campaign.
+- No holdout? Second best: compare with a similar group (matched on region, tier, LTV) or with the same customers' behaviour in last year's festival.
+- Interview line: "I don't report response rate alone; I report incremental lift against a holdout."
+
+```sql
+SELECT group_flag,                         -- 'Targeted' or 'Holdout'
+       COUNT(*)                              AS customers,
+       AVG(CASE WHEN purchased THEN 1.0 ELSE 0 END) AS conversion_rate,
+       AVG(festive_revenue)                  AS revenue_per_customer
+FROM campaign_results
+GROUP BY group_flag;
+-- Lift = conversion_rate(Targeted) - conversion_rate(Holdout)
+```

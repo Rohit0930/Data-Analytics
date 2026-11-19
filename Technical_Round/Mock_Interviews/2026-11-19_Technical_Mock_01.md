@@ -10,11 +10,11 @@
 |---|---|---|---|
 | 1 | Intro | Introduce yourself and your current role | [Business Communication](../../Business_Communication/) (intro rewrite below) |
 | 2 | SQL | Write the customer selection query: north region, LTV > 40k, tier, GHS enrolled; avoid duplicates | [SQL](../../SQL/Interview_Questions_From_Mocks.md) |
-| 3 | Analytics | How do you prove the campaign caused the purchases, not the festival season? | [Business Questions](../../Data_Analytics_Business_Questions/Interview_Questions_From_Mocks.md) |
+| 3 | Analytics | How do you prove the campaign caused the purchases, not the festival season? | [SQL](../../SQL/Interview_Questions_From_Mocks.md) |
 | 4 | SQL / ARR | Derive new, upsell, downsell, churn from customer-month ARR; catch churned customers with no row | [SQL](../../SQL/Interview_Questions_From_Mocks.md) |
-| 5 | Airflow | Walk through a DAG: source, tasks, schedule, failures | [ETL & Airflow](../../ETL_Airflow/Interview_Questions_From_Mocks.md) |
-| 6 | Airflow | Which tasks can run in parallel? | [ETL & Airflow](../../ETL_Airflow/Interview_Questions_From_Mocks.md) |
-| 7 | Airflow | How are you alerted on failure, and how do you rerun without duplicates? | [ETL & Airflow](../../ETL_Airflow/Interview_Questions_From_Mocks.md) |
+| 5 | Airflow | Walk through a DAG: source, tasks, schedule, failures | [Python](../../Python/Interview_Questions_From_Mocks.md) |
+| 6 | Airflow | Which tasks can run in parallel? | [Python](../../Python/Interview_Questions_From_Mocks.md) |
+| 7 | Airflow | How are you alerted on failure, and how do you rerun without duplicates? | [Python](../../Python/Interview_Questions_From_Mocks.md) |
 | 8 | Power BI | Hummel data model: how many fact tables, shared dimensions, why | [Power BI](../../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md) |
 | 9 | Power BI | Inventory is a snapshot: how does it fit with transactions? | [Power BI](../../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md) |
 | 10 | DAX | Closing stock for the month; what if the last day has no data? | [Power BI](../../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md) |

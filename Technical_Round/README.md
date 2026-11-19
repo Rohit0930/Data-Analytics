@@ -5,11 +5,10 @@ Daily 30-minute technical mock interviews based on my resume, run like a real pa
 ## After every mock
 1. Save the full log and debrief in `Mock_Interviews/YYYY-MM-DD_Technical_Mock_NN.md`.
 2. Add each question, my answer and the model answer to the matching topic file:
-   - SQL → [SQL/Interview_Questions_From_Mocks.md](../SQL/Interview_Questions_From_Mocks.md)
-   - Power BI / DAX / Copilot → [Power_BI/.../Interview_Questions_From_Mocks.md](../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md)
-   - Python / forecasting → [Python/Interview_Questions_From_Mocks.md](../Python/Interview_Questions_From_Mocks.md)
-   - Airflow / ETL → [ETL_Airflow/Interview_Questions_From_Mocks.md](../ETL_Airflow/Interview_Questions_From_Mocks.md)
-   - Business / campaign / ARR → [Data_Analytics_Business_Questions/Interview_Questions_From_Mocks.md](../Data_Analytics_Business_Questions/Interview_Questions_From_Mocks.md)
+   The technical skill folders are **SQL, Power BI and Python** only:
+   - SQL, including business logic like ARR and campaign lift → [SQL/Interview_Questions_From_Mocks.md](../SQL/Interview_Questions_From_Mocks.md)
+   - Power BI, DAX, data modelling, Copilot → [Power_BI/.../Interview_Questions_From_Mocks.md](../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md)
+   - Python, pandas, forecasting, Airflow → [Python/Interview_Questions_From_Mocks.md](../Python/Interview_Questions_From_Mocks.md)
 3. Update the log below so questions are never repeated.
 
 ## Mock log

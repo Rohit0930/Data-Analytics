@@ -24,6 +24,8 @@ After practice, tell any chat in this project: **"update plan: did ___"** (or "m
 | 7 | 30 min | HR round | **H1** Tell me about yourself (90-sec HR version). You practised this 3× today, so it should be quick |
 | 8 | 10 min | Any | **Sunday review:** read weak spots, pick top 2 for the week |
 
+**Progress today (9 pm):** ✅ Done: speaking drill, T1, P1 (+ P2 partial), S1, S2, MM1. ⏳ **Left today:** S3 Xiaomi story, S4 ITC story, SD1, H1, Sunday review (optional: S5, P2 finish). Full done/left list: [progress-summary.md](progress-summary.md).
+
 **Tomorrow (Mon 14 Dec, weekday):** Speaking · **T2** SQL: joins, GROUP BY/HAVING, NULL and duplicate traps · **P2 finish: resume at Q2, comparing two lists** (say "Day 2" in the Python chat) · Managerial: **S5** Bihar survey story (original plan date), plus S3/S4 if still owed (overdue) · Flex: SD2 (or SD1)
 
 ---

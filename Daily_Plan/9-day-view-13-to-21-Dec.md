@@ -1,5 +1,7 @@
 # 9-Day View: Sun 13 Dec → Mon 21 Dec 2026
 
+**Status at 9 pm Sun 13 Dec:** Day 1 done items are marked ✅; bold items are still left today. See `progress-summary.md`.
+
 A read-only view of the plan in `00-START-HERE-daily-plan.md`. No dates are changed here.
 - **Managerial prep** follows the fixed dates in `managerial-daily-plan.md`.
 - **Other tracks** take the next item in their queue.

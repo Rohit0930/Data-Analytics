@@ -15,6 +15,7 @@ Daily 30-minute technical mock interviews based on my resume, run like a real pa
 | # | Date | Focus | Verdict | Top fix |
 |---:|---|---|---|---|
 | 01 | 2026-11-19 | Resume deep-dive: SQL, ARR, Airflow, Power BI, Python, Copilot | Borderline | Structured answers with exact logic |
+| 02 | 2026-12-13 | Xiaomi reconciliation: SQL, tolerance, RLS, performance, pandas | Improving | NULL handling and EXPLAIN ANALYZE |
 
 ## Already asked (do not repeat)
 - Intro / current role
@@ -27,3 +28,9 @@ Daily 30-minute technical mock interviews based on my resume, run like a real pa
 - ARIMA vs SARIMA
 - Copilot accuracy and the 40% claim
 - ROW_NUMBER vs RANK vs DENSE_RANK
+- Xiaomi reconciliation project walkthrough
+- Reconciliation query: FULL OUTER JOIN, labels, NULL amounts
+- Amount tolerance (10,000 vs 9,999.50)
+- Dynamic RLS, head of finance seeing everything, testing RLS
+- Slow query on 50 million rows: EXPLAIN ANALYZE, indexes, partitioning
+- Reconciliation in pandas (merge with indicator)

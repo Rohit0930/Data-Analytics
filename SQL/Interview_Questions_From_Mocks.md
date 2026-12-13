@@ -125,3 +125,65 @@ FROM campaign_results
 GROUP BY group_flag;
 -- Lift = conversion_rate(Targeted) - conversion_rate(Holdout)
 ```
+
+---
+
+## Q5. Reconciliation query: matched, mismatch, only in one side (Mock 02, 2026-12-13)
+**Question:** Two tables, `ras_orders` and `partner_orders`, both with `order_id` and `amount`. Label every order as Matched, Amount mismatch, Only in RAS or Only in partner.
+
+**Correct answer:**
+```sql
+SELECT COALESCE(r.order_id, p.order_id) AS order_id,
+       r.amount AS ras_amount,
+       p.amount AS partner_amount,
+       COALESCE(r.amount, 0) - COALESCE(p.amount, 0) AS difference,
+       CASE
+         WHEN p.order_id IS NULL THEN 'Only in RAS'
+         WHEN r.order_id IS NULL THEN 'Only in partner'
+         WHEN ABS(COALESCE(r.amount, 0) - COALESCE(p.amount, 0)) <= 1
+              THEN 'Matched'
+         ELSE 'Amount mismatch'
+       END AS status
+FROM ras_orders r
+FULL OUTER JOIN partner_orders p
+  ON r.order_id = p.order_id;
+```
+How to explain it:
+- **FULL OUTER JOIN** keeps orders from both sides, including those missing on one side.
+- **Test the join key (order_id) for NULL, never the amount.** A NULL amount can be a real order with a missing value; a NULL order_id after the join means the row doesn't exist on that side.
+- **NULL amounts:** `r.amount = p.amount` returns NULL (not true, not false) if either is NULL, so the row silently falls into the wrong bucket. Use `IS DISTINCT FROM` for exact comparison, or `COALESCE` to 0 when finance agrees missing means zero. Better still, give it its own label like 'Missing amount'.
+- **Check duplicates first:** `order_id` must be unique on each side, or the join multiplies rows. Pre-aggregate with `GROUP BY order_id` if a partner sends several lines per order.
+- Then roll up: `GROUP BY region, status` with counts and amounts for the summary, and drill down to order level for exceptions.
+
+---
+
+## Q6. Tolerance: when is a small difference a mismatch? (Mock 02, 2026-12-13)
+**Question:** Xiaomi says 10,000.00 and the partner says 9,999.50. Mismatch or not?
+
+**Correct answer (say it firmly):**
+> "That's a business rule, so I agree a tolerance with finance up front, for example up to 1 rupee per order for rounding, or 0.5% of value. Inside the tolerance it's marked 'Matched within tolerance' so it stays visible; above it, it goes to the exceptions list with the difference and the likely reason, such as discount, tax or timing. I also check the total of small differences, because many tiny gaps can add up to a big one."
+
+- Keep three statuses: Exact match, Matched within tolerance, Mismatch.
+- Common causes to name: rounding, tax (GST) included on one side only, discounts or schemes, timing (order in different months), returns or cancellations.
+
+---
+
+## Q7. A query takes 20 minutes on 50 million rows: what do you do? (Mock 02, 2026-12-13)
+**Question:** The reconciliation query in PostgreSQL has become slow. How do you find out why, and how do you fix it?
+
+**Correct answer, in order:**
+1. **Measure first:** run `EXPLAIN (ANALYZE, BUFFERS)` on the query. It shows the actual plan, time per step and rows read. Look for sequential scans on big tables, estimated rows very different from actual rows, and sorts or hash joins spilling to disk.
+2. **Indexes:** on join keys and filter columns, e.g. `CREATE INDEX ON ras_orders (order_month, order_id);`.
+3. **Make filters index-friendly:** no functions on the column in WHERE or JOIN. Write `order_date >= '2026-11-01' AND order_date < '2026-12-01'`, not `DATE_TRUNC('month', order_date) = ...`. Match data types on join keys so there's no cast.
+4. **Partition by month:** reconciliation runs one month at a time, so range-partition the table by month. PostgreSQL then reads only that month's partition (partition pruning), and old months can be archived easily.
+   ```sql
+   CREATE TABLE ras_orders (order_id bigint, order_date date, amount numeric, ...)
+     PARTITION BY RANGE (order_date);
+   CREATE TABLE ras_orders_2026_11 PARTITION OF ras_orders
+     FOR VALUES FROM ('2026-11-01') TO ('2026-12-01');
+   ```
+5. **Load incrementally:** only load and reconcile the new month, instead of reprocessing everything.
+6. **Keep statistics fresh:** `ANALYZE` the table after big loads so the planner estimates correctly.
+7. **Pre-aggregate:** store the monthly summary in a summary table for the dashboard, so Power BI doesn't hit 50 million rows.
+
+Interview line: "I don't guess; I run EXPLAIN ANALYZE, fix the biggest step, then re-measure."

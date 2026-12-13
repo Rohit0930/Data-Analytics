@@ -100,3 +100,58 @@ with DAG("dell_weekly", schedule="0 9 * * 1", catchup=False) as dag:
   - Incremental: `DELETE WHERE week = <run week>` then INSERT, or `MERGE`/`INSERT ... ON CONFLICT`.
   - Use the run's logical date (`{{ ds }}`) instead of `CURRENT_DATE` so a rerun loads the same week.
 - Senior point: also add data quality checks (row counts, null checks) as tasks, so the pipeline fails loudly instead of loading bad data.
+
+---
+
+## Q7. Explain the Xiaomi reconciliation project (Mock 02, 2026-12-13)
+**Question:** Walk me through the financial reconciliation work: what were you reconciling, where did the data come from, and how did you build the matching?
+
+**Correct answer (aim for about 90 seconds, Problem → Solution → Result):**
+> "Xiaomi's finance team had to reconcile their own sales data, from their RAS system, against the files sent by each sales partner, to agree what each side owed. It was done manually in Excel with VLOOKUPs, took days every month, and errors were hard to trace.
+> I built a Python pipeline. Partners' Excel or CSV files go into a standard template; Python validates and cleans them, standardises order IDs, SKUs and region names, and loads them to PostgreSQL. SQL then matches both sides at order level with a full outer join and labels every order as matched, matched within tolerance, amount mismatch, only in RAS, or only in the partner file.
+> Power BI shows the result by region, state and city, and finance can drill down to the exact orders and SKUs causing a gap. Row-level security limits each regional manager to their region.
+> The result: [add your real number, e.g. reconciliation time went from 3 days to a few hours], and finance spends time on exceptions instead of matching."
+
+- Say what *you* did ("I built", "I designed"), not "we".
+- Have one number ready.
+
+---
+
+## Q8. The same reconciliation in pandas (Mock 02, 2026-12-13)
+**Question:** How would you compare RAS and partner data in pandas, and find the rows that came from only one side?
+
+**Correct answer:**
+```python
+import numpy as np
+import pandas as pd
+
+# 1. Clean the key on both sides so they match
+for df in (ras, partner):
+    df["order_id"] = df["order_id"].astype(str).str.strip().str.upper()
+
+# 2. Check the key is unique on each side (or aggregate first)
+partner = partner.groupby("order_id", as_index=False)["amount"].sum()
+
+# 3. Full outer merge with indicator
+recon = ras.merge(partner, on="order_id", how="outer",
+                  suffixes=("_ras", "_partner"), indicator=True,
+                  validate="one_to_one")
+
+# 4. Label each row
+diff = (recon["amount_ras"].fillna(0) - recon["amount_partner"].fillna(0)).abs()
+recon["status"] = np.select(
+    [recon["_merge"] == "left_only",
+     recon["_merge"] == "right_only",
+     diff <= 1],
+    ["Only in RAS", "Only in partner", "Matched"],
+    default="Amount mismatch",
+)
+
+# 5. Summary for finance
+summary = recon.groupby(["region", "status"]).agg(
+    orders=("order_id", "count"), difference=("amount_ras", "sum"))
+```
+- `how="outer"` is pandas' full outer join.
+- `indicator=True` adds a `_merge` column: `left_only`, `right_only` or `both`. That is how you find rows from only one side.
+- `validate="one_to_one"` makes pandas raise an error if order_id is duplicated, instead of silently multiplying rows.
+- Clean the key first (type, spaces, case), or matching orders won't join.

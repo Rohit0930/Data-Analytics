@@ -5,6 +5,7 @@ Open these every morning.
 | File | What it is |
 |---|---|
 | [00-START-HERE-daily-plan.md](00-START-HERE-daily-plan.md) | **The main plan.** TODAY's tasks, status of every track, weekly routine, all topic queues, weak spots, daily log |
+| [syllabus-and-goals.md](syllabus-and-goals.md) | **Syllabus for every track**: what you'll master, goals and target dates, weekly checkpoints |
 | [progress-summary.md](progress-summary.md) | **What's done and what's left**: today and for every track |
 | [9-day-view-13-to-21-Dec.md](9-day-view-13-to-21-Dec.md) | Day-by-day view of all tracks, Sun 13 → Mon 21 Dec |
 | [managerial-daily-plan.md](managerial-daily-plan.md) | Managerial prep schedule with fixed dates (S1–S9 stories → Q1–Q15 → B tasks → final mocks), 12 Dec → 5 Feb |

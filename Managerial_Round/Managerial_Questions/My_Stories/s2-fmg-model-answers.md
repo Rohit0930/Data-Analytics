@@ -15,7 +15,7 @@ Keep each answer to 30–60 seconds. Say the **key line** first; the rest is sup
 **Model answer:**
 "I built FMG's ARR dashboards, and they showed that customers usually downsell before they churn, so regional leaders now treat downsell as an early warning.
 
-FMG is a marketing technology company that gives financial advisors and insurance professionals a platform for websites and campaign management. Its regional leaders in Canada could see total ARR, but not why it was moving. A senior colleague gathered the requirements, and I owned the build.
+FMG is a marketing technology company that gives financial advisors and insurance professionals a platform for websites and campaign management. Its regional leaders in Canada wanted to see what was driving ARR each month. A senior colleague gathered the requirements, and I owned the build.
 
 I turned the monthly revenue data into a star schema, wrote the DAX for ARR, NRR, GRR, ARPA, churn and year-on-year change, and built a waterfall from opening to closing ARR. Then I built a second dashboard on cross-sell: how many customers expand, how fast, and how expansion and churn change with customer tenure.
 

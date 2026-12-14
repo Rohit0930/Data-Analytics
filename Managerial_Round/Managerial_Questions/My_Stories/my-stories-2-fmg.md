@@ -6,7 +6,7 @@
 
 ## Q1: Tell me about a project where your work helped leadership understand the business.
 
-"FMG is a marketing technology company that gives financial advisors and insurance professionals a platform for websites and campaign management. Its regional leaders in Canada could see total ARR, but not why it was moving. A senior colleague gathered the requirements, and I owned the build.
+"FMG is a marketing technology company that gives financial advisors and insurance professionals a platform for websites and campaign management. Its regional leaders in Canada wanted to see what was driving ARR each month. A senior colleague gathered the requirements, and I owned the build.
 
 The source data already split each month's revenue into new, upsell, cross-sell, downsell and churn. I turned that into a star schema, wrote the DAX for ARR, NRR, GRR, ARPA, churn and year-on-year change, and built a waterfall from opening to closing ARR. Then I built a second dashboard on cross-sell: how many customers expand, how fast they expand after joining, and how expansion and churn change with customer tenure.
 

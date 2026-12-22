@@ -30,6 +30,14 @@ It's a pull toward something, not a push away from Quation.
 
 > **Tip:** Never criticize your current employer. Keep it about growth, scope and fit.
 
+### Your own version (7-year framing, in your words)
+
+I started at Convergytics, now Quation, as a fresher 7 years ago, so it's been a huge part of my foundation. I learned how corporate and business problems actually work here. Over the years I grew from taking step-by-step instructions from seniors to owning the full cycle: working directly with stakeholders, gathering requirements, building the right analytics solutions and delivering them end to end.
+
+I'm grateful for that journey and I still respect the team a lot. At this point, though, I feel I've largely mastered the kind of problems and workflows in my current scope. I'm at a stage where I want to stretch myself again: take on more complex Data Analyst, BI Analyst and Power BI challenges, work with larger-scale reporting and data models, and drive bigger business impact for leadership. That's why I'm looking for a role that will push my growth in the next phase of my career.
+
+> **Note:** This version frames the full 7 years (Convergytics → Quation) rather than only the Quation stretch, which answers "why leave now" better for a single-company career. Two things to watch when you say it out loud: "I've largely mastered my current scope" can sound like you've outgrown the work, so pair it with a concrete example of a problem you want next; and interviewers often follow up with "what specifically can't you do there?" — have the answer ready (scale of data models, size of user base, team ownership).
+
 ---
 
 ## 3. ★ Why this company and this role specifically?

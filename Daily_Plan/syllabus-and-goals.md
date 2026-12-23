@@ -15,8 +15,8 @@ Dates assume no missed days. Each missed day pushes that track back by one sessi
 |---|---|---|
 | **Week 1 foundations** | All 8 stories ready, SQL/DAX/Python basics refreshed, SD building blocks learned | **Sun 20 Dec** |
 | **Top 15 managerial answers** | Q1–Q15 scripted and practised out loud | **Tue 29 Dec** |
-| **🟢 Interview-ready** | S1–S9 + Q1–Q15, T1–T15, P1–P20, SD1–SD14, H1–H8 all done | **Mon 4 Jan 2027** (mid-Jan if a few days slip) |
-| **All technical and Python done** | T1–T28 and P1–P31 complete | **Tue 12 Jan** |
+| **🟢 Interview-ready** | S1–S9 + Q1–Q15, T1–T17, P1–P20, SD1–SD14, H1–H8 all done | **Mon 4 Jan 2027** (mid-Jan if a few days slip) |
+| **All technical and Python done** | T1–T30 and P1–P31 complete | **Tue 12 Jan** |
 | **Everything complete** | All 110 managerial questions, all mocks, all SD and HR | **Fri 5 Feb 2027** |
 
 ---
@@ -33,18 +33,20 @@ Dates assume no missed days. Each missed day pushes that track back by one sessi
 
 ---
 
-## 2. Technical round (T1–T28, daily)
+## 2. Technical round (T1–T30, daily)
 
-**Goal:** answer SQL, Power BI/DAX, Python and case questions at a senior data analyst level, with correct syntax and clear explanations.
+**Goal:** answer SQL, Power BI/DAX, Python, campaign/marketing analytics and case questions at a senior data analyst level, with correct syntax and clear explanations.
+
+*23 Dec 2026 (user allowed): campaign analytics (T8) and marketing analytics (T9) added; later items moved down by two. Target dates are unchanged; anything not done by its date stays overdue (PLAN LOCK).*
 
 | Module | Items | What you'll master | Target |
 |---|---|---|---|
-| **A. Foundations** | T1–T8 | Baseline · SQL joins, GROUP BY/HAVING, NULL traps · window functions · Power BI star schema and relationships · DAX CALCULATE and contexts · Python test (P1–P6) · KPI root-cause case · timed mixed mock | **Sun 20 Dec** |
-| **B. Intermediate** | T9–T15 | CTEs, top-N per group, dedupe · MoM/YoY, cohorts, gaps and islands · DAX time intelligence · RLS and performance · Python test (P9–P14) · KPI design + Power Query · mixed mock | **Sun 27 Dec** |
-| **C. Advanced** | T16–T21 | SQL optimisation (indexes, EXPLAIN, partitions) · hard SQL puzzles · advanced DAX (SUMX, RANKX, virtual tables) · Python test (P15–P20) · incremental refresh, deployment, Fabric · statistics and forecasting | **Sat 2 Jan** |
-| **D. Full mocks** | T22–T28 | SQL-heavy, Power BI-heavy and Python + case mocks, each with a fix day · explain your projects technically · final weak-spot review | **Sat 9 Jan** |
+| **A. Foundations** | T1–T10 | Baseline · SQL joins, GROUP BY/HAVING, NULL traps · window functions · Power BI star schema and relationships · DAX CALCULATE and contexts · Python test (P1–P6) · KPI root-cause case · **campaign analytics** (target lists, holdout, incremental lift, A/B significance) · **marketing analytics** (funnel, CAC, ROAS, attribution, cohorts, RFM, MMM basics) · timed mixed mock | **Sun 20 Dec** |
+| **B. Intermediate** | T11–T17 | CTEs, top-N per group, dedupe · MoM/YoY, cohorts, gaps and islands · DAX time intelligence · RLS and performance · Python test (P9–P14) · KPI design + Power Query · mixed mock | **Sun 27 Dec** |
+| **C. Advanced** | T18–T23 | SQL optimisation (indexes, EXPLAIN, partitions) · hard SQL puzzles · advanced DAX (SUMX, RANKX, virtual tables) · Python test (P15–P20) · incremental refresh, deployment, Fabric · statistics and forecasting | **Sat 2 Jan** |
+| **D. Full mocks** | T24–T30 | SQL-heavy, Power BI-heavy and Python + case mocks (each includes campaign/marketing), each with a fix day · explain your projects technically · final weak-spot review | **Sat 9 Jan** |
 
-**Success check:** score 4/5 or better on the T22, T24 and T26 full mocks.
+**Success check:** score 4/5 or better on the T24, T26 and T28 full mocks.
 
 ---
 
@@ -126,10 +128,10 @@ Dates assume no missed days. Each missed day pushes that track back by one sessi
 
 | Sunday | You should have finished |
 |---|---|
-| **20 Dec** | T1–T8 · P1–P8 · S1–S9 + Q1–Q4 · MM1–MM5 · SD1–SD5 · H1–H4 |
-| **27 Dec** | T1–T15 · P1–P15 · Q1–Q13 · MM1–MM9 · SD1–SD9 · H1–H7 |
-| **3 Jan** | T1–T22 · P1–P22 · Q1–Q15 + M1–M4 · MM1–MM13 · SD1–SD13 · H1–H10 |
-| **10 Jan** | T1–T28 ✔ · P1–P29 · B01–B02.2 · MM1–MM17 · SD1–SD17 · H1–H13 |
+| **20 Dec** | T1–T10 · P1–P8 · S1–S9 + Q1–Q4 · MM1–MM5 · SD1–SD5 · H1–H4 |
+| **27 Dec** | T1–T17 · P1–P15 · Q1–Q13 · MM1–MM9 · SD1–SD9 · H1–H7 |
+| **3 Jan** | T1–T24 · P1–P22 · Q1–Q15 + M1–M4 · MM1–MM13 · SD1–SD13 · H1–H10 |
+| **10 Jan** | T1–T30 ✔ · P1–P29 · B01–B02.2 · MM1–MM17 · SD1–SD17 · H1–H13 |
 | **17 Jan** | P1–P31 ✔ · B03–B04 · MM1–MM21 · SD1–SD21 · H1–H16 |
 | **31 Jan** | All B tasks · MM1–MM24 ✔ · SD1–SD29 · H1–H20 ✔ |
 

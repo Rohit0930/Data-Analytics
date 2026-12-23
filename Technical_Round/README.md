@@ -2,11 +2,24 @@
 
 Daily 30-minute technical mock interviews based on my resume, run like a real panel: no hints during the interview, full debrief at the end.
 
+## Topics covered
+- SQL (PostgreSQL), Power BI / DAX, Python (pandas, Airflow)
+- **Campaign analytics:** target-list selection, holdout/control groups, incremental lift, response vs conversion, A/B test significance, campaign performance reporting
+- **Marketing analytics:** funnel conversion (lead → enquiry → retail), CAC, ROAS/ROI, attribution, cohort retention, RFM segmentation, MMM basics
+- Every mixed and full mock includes at least one campaign or marketing analytics question (added 23 Dec 2026)
+
+## Debrief format (after the interview, never during)
+Friendly and human, not harsh. Rated against the **top 10% of data analysts in India with ~7 years' experience**:
+1. Where I stand (band, e.g. "around top 35%") and change since last mock
+2. What's already top-10% level
+3. The 2–3 gaps to close, with how to practise each
+4. A row added to the Top-10% meter in `Daily_Plan/00-START-HERE-daily-plan.md`
+
 ## After every mock
 1. Save the full log and debrief in `Mock_Interviews/YYYY-MM-DD_Technical_Mock_NN.md`.
 2. Add each question, my answer and the model answer to the matching topic file:
    The technical skill folders are **SQL, Power BI and Python** only:
-   - SQL, including business logic like ARR and campaign lift → [SQL/Interview_Questions_From_Mocks.md](../SQL/Interview_Questions_From_Mocks.md)
+   - SQL, including business logic like ARR and campaign/marketing analytics (lift, funnel, CAC, ROAS, attribution) → [SQL/Interview_Questions_From_Mocks.md](../SQL/Interview_Questions_From_Mocks.md)
    - Power BI, DAX, data modelling, Copilot → [Power_BI/.../Interview_Questions_From_Mocks.md](../Power_BI/Power_BI/13_Senior_Interview_Questions/Interview_Questions_From_Mocks.md)
    - Python, pandas, forecasting, Airflow → [Python/Interview_Questions_From_Mocks.md](../Python/Interview_Questions_From_Mocks.md)
 3. Update the log below so questions are never repeated.

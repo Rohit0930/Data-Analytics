@@ -34,14 +34,14 @@ If S3 or S4 isn't done today, it shows as ❌ overdue tomorrow. Dates don't move
 | Track | Done | Left | Next |
 |---|---|---|---|
 | Speaking drill | 1 day (streak 1) | daily | Mon 14 Dec |
-| Technical (T) | 1 / 28 (T1) | 27 | T2 SQL joins, GROUP BY/HAVING, NULL traps |
+| Technical (T) | 1 / 30 (T1) | 29 | T2 SQL joins, GROUP BY/HAVING, NULL traps |
 | Python + Airflow (P) | 1 / 31 (P1) + P2 partial | 30 | P2 finish from Q2 (comparing two lists) |
 | Managerial prep (S/Q/B) | 2 / 72 (S1, S2) | 70 | S3 + S4 (due today) |
 | Managerial mock (MM) | 1 / 24 (MM1) | 23 | MM2 Xiaomi + ITC (Tue 15 Dec) |
 | System design (SD) | 0 / 30 | 30 | SD1 (today) |
 | HR (H) | 0 / 20 | 20 | H1 (today) |
 
-**Interview-ready target:** S1–S9 + Q1–Q15, T1–T15, P1–P20, SD1–SD14, H1–H8. Estimated mid-January 2027.
+**Interview-ready target:** S1–S9 + Q1–Q15, T1–T17, P1–P20, SD1–SD14, H1–H8. Estimated mid-January 2027.
 
 ## Top weak spots right now
 1. **Lead with the result**, and keep numbers fixed (Dell = about a week → 2–3 hours).

@@ -11,22 +11,19 @@ After practice, tell any chat in this project: **"update plan: did ___"** (or "m
 
 ## TODAY
 
-**Date:** Sun 13 Dec 2026 · **Day type:** Weekend (3.5 h) · **Mode:** Normal
+**Date:** Mon 14 Dec 2026 · **Day type:** Weekday (2 h) · **Mode:** Normal
 
 | Slot | Time | Chat | Task |
 |---|---|---|---|
-| 1 | 10 min | Any (voice) | ✅ **Speaking drill** done: intro 2.5 → 3.5 → 4/5, Dell story 4/5 |
-| 2 | 30 min | Technical round | ✅ **T1** Baseline mock done (Xiaomi reconciliation: SQL, RLS, query tuning, pandas), about 3/5. Correct answers saved to GitHub |
-| 3 | 30 min | Python + Airflow | ✅ **P1** Lists (done, 2.8/5) · ➕ extra: **P2** started (warm-up 4/5, Q1 4/5), resume at Q2 |
-| 4 | per original managerial plan | Managerial questions | ✅ **S1** Dell retell (4/5) · ✅ **S2** FMG ARR story (missed Sat 12, **caught up today**, ~3.5/5; model answers in `managerial-round/s2-fmg-model-answers.md`) · **Due today:** **S3** Xiaomi reconciliation story, **S4** ITC MMM story · stretch: S5 |
-| 5 | 30 min | Managerial round | ✅ **MM1** Dell + FMG with deep follow-ups done (voice), about 3/5 |
-| 6 | 30 min | System design | **SD1** 7 layers + RADS-T |
-| 7 | 30 min | HR round | **H1** Tell me about yourself (90-sec HR version). You practised this 3× today, so it should be quick |
-| 8 | 10 min | Any | **Sunday review:** read weak spots, pick top 2 for the week |
+| 1 | 10 min | Any (voice) | **Speaking drill:** intro + 1 story, listen, fix 1 thing |
+| 2 | 25 min | Technical round | **T2** SQL: joins, GROUP BY/HAVING, NULL and duplicate traps |
+| 3 | 25 min | Python + Airflow | **P2 finish:** resume at Q2, comparing two lists (say "Day 2" in the Python chat) |
+| 4 | 30 min | Managerial questions | **S5** Bihar survey story (due today) · stretch: **S6** 40% reporting-time story |
+| 5 | 30 min | System design (Mon flex) | **SD1** 7 layers + RADS-T |
 
-**Progress today (9 pm):** ✅ Done: speaking drill, T1, P1 (+ P2 partial), S1, S2, MM1. ⏳ **Left today:** S3 Xiaomi story, S4 ITC story, SD1, H1, Sunday review (optional: S5, P2 finish). Full done/left list: [progress-summary.md](progress-summary.md).
+**Still owed from Sun 13 Dec (❌ missed, overdue):** **S3** Xiaomi reconciliation story · **S4** ITC MMM story · **H1** Tell me about yourself (HR version) · **Sunday review** (pick top 2 weak spots for the week)
 
-**Tomorrow (Mon 14 Dec, weekday):** Speaking · **T2** SQL: joins, GROUP BY/HAVING, NULL and duplicate traps · **P2 finish: resume at Q2, comparing two lists** (say "Day 2" in the Python chat) · Managerial: **S5** Bihar survey story (original plan date), plus S3/S4 if still owed (overdue) · Flex: SD2 (or SD1)
+**Tomorrow (Tue 15 Dec, weekday 2 h):** Speaking · next T item · next P item · Managerial: **S6** 40% reporting-time story (stretch S7), plus anything still owed · Flex (Tue): **MM2** Xiaomi + ITC
 
 ---
 
@@ -35,14 +32,14 @@ After practice, tell any chat in this project: **"update plan: did ___"** (or "m
 | Track | Last done | Next | Done / total |
 |---|---|---|---|
 | Speaking drill | Sun 13 Dec (intro 4/5, Dell 4/5) | daily | streak: 1 day |
-| Technical (T) | T1 Baseline mock (Sun 13 Dec, about 3/5) | T2 SQL joins, GROUP BY/HAVING, NULL and duplicate traps | 1 / 28 |
+| Technical (T) | T1 Baseline mock (Sun 13 Dec, about 3/5) | T2 SQL joins, GROUP BY/HAVING, NULL and duplicate traps | 1 / 30 |
 | Python + Airflow (P) | P1 Lists (Sun 13 Dec, 2.8/5) | P2, in progress: resume at Q2 (comparing two lists) | 1 / 31 |
-| Managerial prep (S/Q/B) | S2 FMG story (Sun 13 Dec catch-up, ~3.5/5) | S3 + S4 due today | 2 / 72 (see `managerial-round/progress-tracker.md`) |
+| Managerial prep (S/Q/B) | S2 FMG story (Sun 13 Dec catch-up, ~3.5/5) | S5 due today · ❌ overdue: S3, S4 | 2 / 72 (see `managerial-round/progress-tracker.md`) |
 | Managerial mock (MM) | MM1 Dell + FMG (Sun 13 Dec, about 3/5) | MM2 Xiaomi + ITC | 1 / 24 |
-| System design (SD) | — | SD1 | 0 / 30 |
-| HR (H) | — | H1 | 0 / 20 |
+| System design (SD) | — | SD1 (❌ missed Sun 13, due today as Mon flex) | 0 / 30 |
+| HR (H) | — | H1 (❌ missed Sun 13, overdue) | 0 / 20 |
 
-**Interview-ready target:** S1–S9 + Q1–Q15, T1–T15, P1–P20, SD1–SD14 and H1–H8 done. Estimated around **mid-January 2027** at this pace (rechecked Sun 13 Dec: on track). The updating chat recalculates this every Sunday.
+**Interview-ready target:** S1–S9 + Q1–Q15, T1–T17, P1–P20, SD1–SD14 and H1–H8 done. Estimated around **mid-January 2027** at this pace (rechecked Sun 13 Dec: on track). The updating chat recalculates this every Sunday.
 
 ---
 
@@ -74,6 +71,13 @@ No new topics. Instead:
 
 **After the interview:** a 15-min debrief. Write down every question asked and where you got stuck. Those become the next items in the matching queues.
 
+### Mock debrief rule (every mock: technical, managerial, HR; user's request, 23 Dec 2026)
+No ratings, hints or feedback during the interview. After it ends, give a friendly, human review (encouraging, not harsh) that rates the user **against the top 10% of data analysts in the Indian market with ~7 years' experience**:
+1. **Where you stand:** an estimated band (e.g. "around top 35%") and the change since the last mock.
+2. **What's already top-10% level:** 2–3 specific things from this interview.
+3. **Gap to top 10%:** the 2–3 most important things to fix, each with how to practise it.
+4. **Progress tracker:** add a row to the Top-10% meter table in section 3.
+
 ### Communication rule (every slot)
 Answer **out loud** (voice or speaking while typing). Lead with the result in one sentence. Use "I" for your own work. Give one number per story.
 
@@ -85,6 +89,8 @@ Drop in this order: managerial B-items → HR mocks (keep salary/notice) → sys
 ## 2. Queues (each chat takes the next item)
 
 ### Technical (T)
+*Campaign and marketing analytics added 23 Dec 2026 (user allowed): T8–T9 are new, later items moved down by two. Every mixed and full mock includes at least one campaign or marketing analytics question.*
+
 1. Baseline mock: 2 SQL, 1 DAX, 1 Python ✅ (13 Dec, about 3/5)
 2. SQL: joins, GROUP BY/HAVING, NULL and duplicate traps
 3. SQL: window functions (ROW_NUMBER, RANK, LAG/LEAD, running total)
@@ -92,27 +98,29 @@ Drop in this order: managerial B-items → HR mocks (keep salary/notice) → sys
 5. DAX: CALCULATE, row vs filter context, ALL/ALLEXCEPT
 6. Python test on P1–P6 (lists, tuples, dicts, strings, control flow, functions)
 7. Case: "KPI dropped 20%, find why" + mean/median/percentiles
-8. Mixed mock on T2–T7, timed
-9. SQL: CTEs, top-N per group, dedupe with ROW_NUMBER
-10. SQL dates: MoM/YoY, cohort retention, gaps and islands
-11. DAX time intelligence: YTD, SAMEPERIODLASTYEAR, rolling 3M, fiscal calendar
-12. Power BI: RLS (static/dynamic), performance (VertiPaq, cardinality, Performance Analyzer)
-13. Python test on P9–P14 (NumPy, pandas select, clean, groupby, merge)
-14. Case: design KPIs for a business + Power Query (query folding)
-15. Mixed mock on T9–T14
-16. SQL optimisation: indexes, execution plans, sargable queries, partitions
-17. SQL hard puzzles: median, consecutive days, sessions, pivot/unpivot
-18. DAX advanced: SUMX, RANKX, variables, virtual tables
-19. Python test on P15–P20 (reshape, dates, charts, SQL→pandas, big data)
-20. Power BI: incremental refresh, gateways, deployment pipelines, Fabric basics
-21. Stats: hypothesis test, p-value, correlation vs causation, forecasting (ARIMA)
-22. Full mock: SQL-heavy
-23. Fix weakest from T22
-24. Full mock: Power BI / DAX-heavy
+8. **Campaign analytics:** target-list selection SQL, holdout/control groups, incremental lift, response vs conversion rate, A/B test significance, campaign performance report (SQL + Power BI)
+9. **Marketing analytics:** funnel conversion (lead → enquiry → retail), CAC, ROAS/ROI, attribution (first/last touch, multi-touch), cohort retention and repeat purchase, RFM segmentation, MMM basics
+10. Mixed mock on T2–T9, timed (includes campaign/marketing)
+11. SQL: CTEs, top-N per group, dedupe with ROW_NUMBER
+12. SQL dates: MoM/YoY, cohort retention, gaps and islands
+13. DAX time intelligence: YTD, SAMEPERIODLASTYEAR, rolling 3M, fiscal calendar
+14. Power BI: RLS (static/dynamic), performance (VertiPaq, cardinality, Performance Analyzer)
+15. Python test on P9–P14 (NumPy, pandas select, clean, groupby, merge)
+16. Case: design KPIs for a business + Power Query (query folding)
+17. Mixed mock on T11–T16 (includes campaign/marketing)
+18. SQL optimisation: indexes, execution plans, sargable queries, partitions
+19. SQL hard puzzles: median, consecutive days, sessions, pivot/unpivot
+20. DAX advanced: SUMX, RANKX, variables, virtual tables
+21. Python test on P15–P20 (reshape, dates, charts, SQL→pandas, big data)
+22. Power BI: incremental refresh, gateways, deployment pipelines, Fabric basics
+23. Stats: hypothesis test, p-value, correlation vs causation, forecasting (ARIMA)
+24. Full mock: SQL-heavy (includes campaign/marketing)
 25. Fix weakest from T24
-26. Full mock: Python + Airflow + case
-27. Full mixed mock + explain your own projects technically
-28. Final review of weak-spot list
+26. Full mock: Power BI / DAX-heavy (includes campaign/marketing)
+27. Fix weakest from T26
+28. Full mock: Python + Airflow + case (includes campaign/marketing)
+29. Full mixed mock + explain your own projects technically (Tanishq campaign, Dell marketing, ITC MMM)
+30. Final review of weak-spot list
 
 ### Python + Airflow (P): write from memory, no Google
 Every session: 5 min recall warm-up of syntax you missed before → 20 min interview questions (write, predict output, fix, explain) → 5 min syntax cards for every line you got wrong. Scores, syntax cards, revision notes and the resume point live in `python/python-tracker.md`.
@@ -192,7 +200,7 @@ SD1–SD30 = Days 1–30 of Part 8 in `claude/system-design-mastery-guide.md`. O
 20. Final HR mock
 
 ### After all queues are done (maintenance, 75–90 min a day)
-Technical: one timed mock a day (rotate SQL → Power BI → case) · Python: 15 min recall + 2 questions (1 chart question a week) · SD: one unseen question (bank loan default, HR attrition, telecom churn, insurance claims, EdTech, UPI, then `claude/system-design-domain-questions.md`) · Managerial: continue B-queue, full mock 2× a week · HR: one mock a week.
+Technical: one timed mock a day (rotate SQL → Power BI → campaign/marketing case) · Python: 15 min recall + 2 questions (1 chart question a week) · SD: one unseen question (bank loan default, HR attrition, telecom churn, insurance claims, EdTech, UPI, then `claude/system-design-domain-questions.md`) · Managerial: continue B-queue, full mock 2× a week · HR: one mock a week.
 
 ---
 
@@ -221,17 +229,54 @@ Technical: one timed mock a day (rotate SQL → Power BI → case) · Python: 15
 
 ---
 
+### Top-10% meter (one row per mock)
+
+| Date | Mock | Band vs top 10% (India, ~7 yrs) | Change | Biggest gap |
+|---|---|---|---|---|
+| 19 Nov | Technical Mock 01 (resume deep-dive) | around top 40% | baseline | Structured answers with exact logic (ARR rules, ARIMA, ranking ties) |
+| 13 Dec | Technical T1 (Xiaomi reconciliation) | around top 35% | ↑ clearer project story, dynamic RLS right | NULL handling, query tuning (EXPLAIN ANALYZE), pandas syntax |
+
+---
+
 ## 4. Daily log
 
 | Date | Day type | Done | Extra | Missed | Notes |
 |---|---|---|---|---|---|
 | Sat 12 Dec | Weekend | S1 Dell story first attempt (2.5/5) | — | ❌ S2 FMG ARR story (managerial plan, due today); caught up Sun 13 | |
-| Sun 13 Dec | Weekend | P1 Lists (2.8/5) · Speaking drill: intro 2.5 → 3.5 → 4/5, Dell 4/5 · S1 Dell retell (4/5) · T1 Baseline technical mock (about 3/5) · MM1 Dell + FMG mock, voice (about 3/5) · S2 FMG story catch-up, voice (~3.5/5) | P2 partial: warm-up 4/5, Q1 4/5; resume at Q2 | — (day still in progress; S3 + S4 due today) | Python strong: slicing, append/extend, conversions; weak: remove() twice, sort vs sorted, exact error names (notes in `python/python-tracker.md`). Intro final saved in `managerial-round/my-introduction.md`. T1 (Xiaomi reconciliation mock): strong on FULL OUTER JOIN logic, dynamic RLS, View as role; weak on NULLs, admin RLS, EXPLAIN ANALYZE, pandas merge. Correct answers in GitHub repo Data-Analytics (`Technical_Round/Mock_Interviews/2026-12-13_Technical_Mock_02.md`). MM1: strong on clarifying question, 20% vs 15% conversion example, new-buyer filter, honest FMG role split, 67% downsell→churn hook; weak on leading with result, "we", number consistency (week vs 15 days), region split reversed, ARR waterfall self-check. S2: full story in "I", upsell/cross-sell examples clear; weak on result-first opening, waterfall check (3rd try), expansion buckets, tenure = timing, invented 80/20 figure. Model answers in `managerial-round/s2-fmg-model-answers.md`. User set the PLAN LOCK rule today |
+| Sun 13 Dec | Weekend | P1 Lists (2.8/5) · Speaking drill: intro 2.5 → 3.5 → 4/5, Dell 4/5 · S1 Dell retell (4/5) · T1 Baseline technical mock (about 3/5) · MM1 Dell + FMG mock, voice (about 3/5) · S2 FMG story catch-up, voice (~3.5/5) | P2 partial: warm-up 4/5, Q1 4/5; resume at Q2 | ❌ S3 Xiaomi story · ❌ S4 ITC story · ❌ SD1 · ❌ H1 · ❌ Sunday review (none recorded as done; all overdue) | Python strong: slicing, append/extend, conversions; weak: remove() twice, sort vs sorted, exact error names (notes in `python/python-tracker.md`). Intro final saved in `managerial-round/my-introduction.md`. T1 (Xiaomi reconciliation mock): strong on FULL OUTER JOIN logic, dynamic RLS, View as role; weak on NULLs, admin RLS, EXPLAIN ANALYZE, pandas merge. Correct answers in GitHub repo Data-Analytics (`Technical_Round/Mock_Interviews/2026-12-13_Technical_Mock_02.md`). MM1: strong on clarifying question, 20% vs 15% conversion example, new-buyer filter, honest FMG role split, 67% downsell→churn hook; weak on leading with result, "we", number consistency (week vs 15 days), region split reversed, ARR waterfall self-check. S2: full story in "I", upsell/cross-sell examples clear; weak on result-first opening, waterfall check (3rd try), expansion buckets, tenure = timing, invented 80/20 figure. Model answers in `managerial-round/s2-fmg-model-answers.md`. User set the PLAN LOCK rule today |
+| Mon 14 Dec | Weekday | — (day in progress) | | | |
+| Wed 23 Dec | Weekday | — | | | **Plan change (user allowed):** campaign analytics (T8) and marketing analytics (T9) added to the Technical queue after T7; later items moved down by two (queue now 30); every mixed and full mock includes campaign/marketing; interview-ready target is now T1–T17 so it still covers the same topics |
 
 ## 5. Real interviews
 
 | Date | Company | Round | Questions asked | Where I got stuck | Added to queue |
 |---|---|---|---|---|---|
+
+## 5b. Top 10% India benchmark (rating after every interview)
+
+**User's rule (23 Dec 2026):** after every mock, in any round, rate Rohit against the **top 10% of the Indian market** for his profile: about 7 years in data/business analytics (SQL, Power BI, Python, campaign and marketing analytics), interviewing for senior analyst, analytics consultant or lead roles at product companies, GCCs and top consultancies. Score each area out of 10, give the overall score and estimated market position, compare with the last rating, and name the 2–3 things that close the gap fastest.
+
+**What the top 10% looks like (8/10 in every area, none below 7):**
+
+| Area | Top 10% bar (8/10) |
+|---|---|
+| SQL | Writes correct, clean queries first time; states grain, NULL, duplicate and tie handling without being asked; window functions, CTEs, date logic; diagnoses slow queries with EXPLAIN ANALYZE |
+| Power BI / DAX | Designs the model before visuals (facts by grain, snapshots, conformed dimensions); CALCULATE, context transition, time intelligence, semi-additive measures; RLS and performance tuning |
+| Python / pandas | Live-codes merge, groupby, pivot, window and date logic from memory with no syntax errors; knows when to push work to SQL |
+| Data engineering | Airflow DAG design, idempotent reruns, alerting, data quality checks |
+| Campaign / marketing analytics + stats | Holdout design, incremental lift, significance, attribution, funnel/CAC/ROAS, cohorts, MMM basics; ties results to money |
+| Project storytelling | Every project: problem → what *I* did → one real, consistent number → business decision it changed |
+| Communication | Result first, structured, calm, few fillers, no restarts; thinks aloud and asks a clarifying question |
+
+**Score to market position (estimate):** 8+ = top 10% · 7 = top 20–25% · 6 = top 35–40% · 5 = around the middle · below 5 = below average.
+
+### Scorecard
+
+| Date | Round | SQL | Power BI | Python | Data eng | Campaign/mktg + stats | Stories | Communication | Overall | Market position |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 23 Dec 2026 | Baseline (from Mock 01, T1, MM1, S2, P1) | 5.5 | 6 | 4.5 | 6 | 5 | 6 | 5 | **5.5** | around top 40–50% |
+
+**Biggest gaps to top 10% (23 Dec):** Python syntax fluency (4.5) · SQL edge cases and tuning (5.5) · communication under pressure (5) · campaign/marketing stats depth (5).
 
 ---
 
@@ -253,5 +298,6 @@ When the user says **"today"**, **"what's my plan"**, or **"update plan: …"** 
 10. Every Sunday, recalculate the interview-ready estimate in STATUS (an estimate, not a plan change).
 11. Save with `project_write` (full content, same path). Keep every section, including changes other chats made. Then reply in 3–5 lines: what was recorded, and tomorrow's tasks.
 12. **Each chat only sees its own messages.** At the end of any practice session, update this file yourself, so other chats can see the progress.
+13. **After every mock interview (any round):** rate the user against the top 10% Indian benchmark in section 5b, add a row to its scorecard, compare with the previous row, and give the 2–3 fastest fixes. This is a rating, not a plan change.
 
 Only mark things done that the user says they did. Never mark items done ahead of time.

@@ -6,41 +6,27 @@ Managers probe the business side: who used it, what changed, and what *you* deci
 
 ## 1. ★ Pick the project you're proudest of. What decision did your work change?
 
-**FMG ARR Snowball.**
-
-- **Situation:** FMG, a MarTech SaaS company, tracked revenue as a single number. Leadership could see ARR going up or down but not *why*.
-- **Task:** Build an executive view of subscription revenue movements.
-- **Action:** I designed a monthly customer-level snapshot and classified every change versus the previous month as New, Upsell, Cross-sell, Downsell or Churn, flowing from BOP to EOP. I built DAX KPIs for ARR, NRR, GRR, churn, ARPA and YoY, with cuts by region, platform, brand, revenue bucket and customer age.
-- **Result:** Leadership could see that **[e.g., growth was driven by upsell in existing accounts while churn was concentrated in small, young customers]**. That led to **[a retention focus on that segment / a change in sales priorities]**.
-- **Why proud:** It changed the conversation from "what was revenue" to "where is revenue coming from and leaking," which is a decision tool, not a report.
+**Answer:** [Dell story, Q1](../My_Stories/my-stories-1-dell.md). If they want a second project, use [FMG story, Q1](../My_Stories/my-stories-2-fmg.md).
 
 ---
 
 ## 2. ★ "Reduced reporting time by 40%." 40% of what? How did you measure it?
 
-The baseline was the effort to produce the **[monthly/weekly]** reporting pack: pulling data from **[sources]**, cleaning it in Excel, refreshing reports, and writing commentary. That took about **[X hours/days]** per cycle across **[N]** people.
+"That's from a reconciliation project for a client's finance team. By hand, each reconciliation took them about five working days. They took one file from the partner and one from their own database, ran VLOOKUPs, and compared the two using different filters and aggregations.
 
-I changed three things:
-1. **Automated ETL:** SQL/SAS logic orchestrated in Airflow replaced manual extracts and Excel steps.
-2. **Refresh automation:** Power BI datasets refreshed on schedule after the pipeline succeeded.
-3. **GenAI commentary:** a first draft of insight text generated from computed KPIs, then reviewed by an analyst.
+I automated the matching in Python. The script takes both datasets as input, applies the same filters and aggregations, and shows which values are missing or don't match.
 
-I measured it by comparing time logs per cycle before and after: from **[X]** to **[0.6X]** hours. The time freed went into deeper analysis for stakeholders instead of preparation.
+The first time, it took three days, including building the code. Two days saved out of five is the 40%. After that the code was ready, so each repeat run took one to two hours."
 
-> **Tip:** Know your baseline numbers cold. This is the most likely follow-up on your resume.
+**If they ask "why claim only 40%?":** "Because that's the saving on the first delivery, with the build time included. On repeat runs the saving is much bigger."
+
+> **Tip:** Don't name the client here; say "a reconciliation project".
 
 ---
 
 ## 3. ★ Dell: how did you get 5 regions to agree on one definition of a lead or campaign?
 
-The data problem was really an alignment problem.
-
-1. **Mapped the differences first.** I documented how each region defined lead, MQL, campaign and attributed revenue, and showed side by side where numbers diverged.
-2. **Proposed a global standard** with the global marketing owner as the decision-maker, not me. Regions could keep local fields, but global reporting used one definition.
-3. **Built mapping tables** so each region's campaign types and stages mapped to the global taxonomy. Changes were config, not code.
-4. **Ran parallel reports** for **[a cycle]** so regions could reconcile old vs. new numbers before we switched.
-
-**Result:** One global dashboard everyone trusted. **Learning:** get a business owner to make the definition call. An analyst can propose but shouldn't arbitrate.
+**Answer:** [Dell story, Q2](../My_Stories/my-stories-1-dell.md).
 
 ---
 
@@ -58,26 +44,13 @@ The data problem was really an alignment problem.
 
 ## 5. FMG ARR Snowball: who used it, and what decision did it enable?
 
-**Users:** **[CFO / VP Finance / revenue leadership / regional heads]**, in monthly business reviews.
-
-**Before:** They knew ending ARR but not its composition. A flat month could hide strong new sales masking heavy churn.
-
-**After:** They could see each movement and segment it. For example, **[churn concentrated in a revenue bucket / region / young customers]**. That informed **[retention programs, account management focus, pricing review]**.
-
-**My contribution beyond the build:** I defined the movement rules with finance, including edge cases like reactivated customers and mid-period upgrades, so the numbers matched their books.
+**Answer:** [FMG story, Q1 and Q11](../My_Stories/my-stories-2-fmg.md).
 
 ---
 
 ## 6. Xiaomi: how did you earn finance's trust in your numbers?
 
-Finance trusts a tool only when they can trace every number back.
-
-1. **Reconciled against their own numbers first.** Before replacing anything, I ran our RAS vs. CPM comparison in parallel with their manual process and showed matching results.
-2. **Made breaks visible, not hidden.** Every discrepancy went to an exceptions list with the amount, reason and status, instead of being silently adjusted.
-3. **Agreed tolerances with them.** Finance set the thresholds for rounding and currency differences.
-4. **Drill-down to source.** The Power BI dashboard tracked variance and reconciliation accuracy and let users drill from a summary to individual records.
-
-**Result:** **[Manual reconciliation effort fell / they adopted it as the standard]**. **Learning:** with finance users, transparency beats polish.
+**Answer:** [Reconciliation story, Q1 and Q11](../My_Stories/my-stories-3-xiaomi.md).
 
 ---
 

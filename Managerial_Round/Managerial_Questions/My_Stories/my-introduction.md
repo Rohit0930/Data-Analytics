@@ -16,7 +16,7 @@ Target: 90 seconds. Details are saved for follow-up questions.
    - FMCG and retail: sales analytics and media insights (ITC, Titan); media mix model, 30+ KPIs across finance, media, Nielsen
    - Marketing tech: FMG ARR Snowball revenue model for executives (growth and churn)
    - Political survey: 500+ variables, many in Hindi → constituency-level insights
-4. **Now:** at Quation, campaign analytics for a retail brand (weekly/monthly campaigns, which to scale); automation cut reporting time by about 40%.
+4. **Now:** at Quation, campaign analytics for a retail brand (weekly/monthly campaigns, which to scale). One reconciliation project: automated the manual work, 40% less time (don't name the client).
 5. **Education:** B.Tech 2019 (AKTU), Microsoft Fabric DP-600 certified.
 6. **Hand over:** "Happy to go deeper into any of these."
 
@@ -34,7 +34,7 @@ For a marketing technology brand, FMG, I built the ARR Snowball revenue model th
 
 And for a political party, I delivered survey analytics, turning 500-plus survey variables, many in Hindi, into constituency-level insights.
 
-Right now, at Quation, I'm working with a retail brand on campaign analytics, measuring their weekly and monthly campaigns so they know which ones to scale. Across my work, automation has cut reporting time by about 40%.
+Right now, at Quation, I'm working with a retail brand on campaign analytics, measuring their weekly and monthly campaigns so they know which ones to scale. And on one of my projects, a finance reconciliation, I automated the manual work and cut the time by 40%.
 
 I did my B.Tech from AKTU in 2019, and I'm a Microsoft Fabric DP-600 certified analytics engineer.
 

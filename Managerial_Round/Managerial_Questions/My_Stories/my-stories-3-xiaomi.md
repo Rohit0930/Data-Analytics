@@ -6,11 +6,11 @@
 
 ## Q1: Tell me about a time you had to deliver numbers that finance had to trust completely.
 
-"At Xiaomi, the finance team had to reconcile their own sales records against data from partners: e-commerce platforms like Flipkart, Amazon and Tata CLiQ, banks like ICICI, IDFC and HDFC, and merchant apps. They needed to know what partners owed them, what they owed partners, and their profit or loss on each. It was all manual. They exported data from their RAS system, ran lookups against the partner's Excel and built pivots. Each reconciliation took about three days.
+"At Xiaomi, the finance team had to reconcile their own sales records against data from partners: e-commerce platforms like Flipkart, Amazon and Tata CLiQ, banks like ICICI, IDFC and HDFC, and merchant apps. They needed to know what partners owed them, what they owed partners, and their profit or loss on each. It was all manual. They exported data from their RAS system, ran lookups against the partner's Excel and built pivots. Each reconciliation took about five working days.
 
 I automated it. I pulled the RAS data from PostgreSQL with SQL, loaded the partner files in Python with pandas, and matched them at an aggregated level: by month, product, SKU and region. Where totals didn't match, I drilled down to order level to find the exact orders causing the gap. Then I built Power BI dashboards connected directly to the database, so finance just appends the partner's new file and sees the reconciled numbers, with profit, loss and variance.
 
-The result: a three-day task now takes one to two hours, about 90% less time.
+The result: the first time, it took three days instead of five, including building the code. After that, each repeat run took one to two hours.
 
 What I learned is that finance trusts a tool only when every mismatch can be traced back to the order."
 
@@ -54,16 +54,22 @@ What I learned is that finance trusts a tool only when every mismatch can be tra
 
 ## Q8: How did you measure the time saving?
 
-"By comparing the old manual process with the new one. Before, finance exported from RAS, ran lookups against the partner's Excel and built pivots, which took about three days per reconciliation. After automation, the same reconciliation takes one to two hours."
+"By comparing the old manual process with the new one. By hand, a reconciliation took finance about five working days. My first automated one took three days, including building the code. Once the code was ready, each repeat run took one to two hours."
 
 ---
 
-## Q9: Was this one project?
+## Q9: If it's automated, why did it take three days?
+
+"That was the first time only. Those three days included building the code. After that the code already existed, so the same reconciliation took one to two hours each time."
+
+---
+
+## Q10: Was this one project?
 
 "No, it was a series of reconciliation projects for different partner segments: e-commerce platforms, banks and merchant apps, on a weekly or monthly cycle. Once the approach worked, I applied the same pattern to each new partner type."
 
 ---
 
-## Q10: How did you earn finance's trust in an automated number?
+## Q11: How did you earn finance's trust in an automated number?
 
 "By making every number traceable. A total on its own isn't enough for finance. So whenever a total didn't match, the dashboard let them drill down to the exact orders causing it. Once they could check any difference themselves, they trusted the tool instead of rebuilding it in Excel."

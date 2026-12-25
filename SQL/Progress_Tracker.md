@@ -47,71 +47,18 @@
 - **2026-10-17 — Self JOIN purpose:** Correct. Learner explained that manager_id must be matched to employee_id in the same table to retrieve manager name. Refine interview wording to describe two aliases and a self-referencing relationship.
 - **Day 02 hands-on:** Employee–manager Self JOIN passed on corrected attempt. Remaining advanced join exercises pending; do not mark Day 02 completed.
 
-| 2026-10-17 | 02 | Self JOIN attempt used `employee` instead of created `employees` table and returned `manager` alias instead of `manager_name` | Match schema exactly and use required output column names/order; join condition and LEFT JOIN are correct | Corrected; passed |
 
-## Day 02 Self JOIN — passing submission (2026-10-17)
+## Day 02 challenge status
 
-```sql
-SELECT b.employee_name AS manager_name,
-       a.employee_name AS employee_name
-FROM employees a
-LEFT JOIN employees b
-  ON a.manager_id = b.employee_id;
-```
+Queries, expected output and feedback are in [Day_02_Advanced_Joins.md](01_Joins_Subqueries_CTEs/Day_02_Advanced_Joins.md).
 
-- **Passed:** Correct table, manager key, aliases, LEFT JOIN, and output names; top-level employee Priya remains with NULL manager.
-- **Optional:** Return employee_name first to match requested column order; ORDER BY a.employee_id for deterministic display.
-- **Next:** FULL OUTER JOIN reconciliation challenge; Day 02 remains in progress.
-
-## Day 02 FULL OUTER JOIN — attempt 1 feedback (2026-10-17)
-
-- Correct FULL OUTER JOIN on order_id and appropriate use of COALESCE in principle.
-- Fix MySQL-style backticks: PostgreSQL identifiers must be unquoted or double-quoted.
-- Determine row presence with order_id IS NULL, not amount IS NULL.
-- Compare nullable amounts using IS DISTINCT FROM, with a defined policy for both amounts NULL.
-- Use exact requested status labels. Reference solution provided on learner request; no independent corrected attempt, so challenge not marked passed.
-
-## Day 02 FULL OUTER JOIN — reference solution shared (2026-10-17)
-
-- Learner requested the correct answer after their first attempt.
-- Reference query uses FULL OUTER JOIN, COALESCE, missing-row checks on order_id, and NULL-safe amount comparison via IS DISTINCT FROM.
-- Expected classifications: 101 MATCH, 102 AMOUNT_MISMATCH, 103 ONLY_IN_SALES, 104 ONLY_IN_FINANCE.
-- Explanation: NULL amount does not mean a missing order. Both NULL amounts currently classify as MATCH; business rules may require a missing-amount category.
-- Coding challenge remains not independently passed; move to CROSS JOIN next.
-
-## Day 02 CROSS JOIN — challenge assigned (2026-10-17)
-
-- Practice setup and expected six-row output saved in Day_02_Advanced_Joins.md.
-- Input: 3 products × 2 months; 6 sales records with multiple transactions for some product-months.
-- Goal: CROSS JOIN reporting grid, LEFT JOIN sales, SUM and COALESCE; total 3400, including zero-sales combinations.
-- Partial CTE attempt submitted and reviewed; learner requested the complete solution. Reference provided, not independently passed.
-
-## Day 02 CROSS JOIN — reference solution shared (2026-10-17)
-
-- Learner started monthly sales CTE but used nonexistent columns and incomplete EXTRACT syntax. DATE_TRUNC('month', sale_date)::date is the correct PostgreSQL month-start expression.
-- Complete solution uses monthly sales CTE, products CROSS JOIN months, LEFT JOIN by product_id and month_start, and COALESCE for missing sales.
-- Six expected rows; total revenue 3400. Reference solution shared on learner request, not independently passed.
-- Next: Non-equi JOIN range-matching challenge.
-
-## Day 02 Non-Equi JOIN — challenge assigned (2026-10-17)
-
-- Practice setup: employee_pay with six employees including boundary salaries 60000, 100000, 200000 and one NULL salary; salary_bands with four half-open ranges.
-- Goal: LEFT JOIN to salary bands using inclusive lower / exclusive upper boundaries; preserve NULL salary; expected six rows with no duplicates.
-- Learner requested the correct answer without an attempt. Reference solution provided; not independently passed.
-
-## Day 02 Non-Equi JOIN — reference solution shared (2026-10-17)
-
-- Learner requested the correct answer directly; no independent coding attempt submitted.
-- Reference uses LEFT JOIN employee_pay to salary_bands with salary >= min_salary and salary < max_salary; six expected rows including NULL salary.
-- Correctly explains half-open interval boundaries and the need to validate overlapping ranges in production.
-- Not counted as a passed challenge. Next topic: ON vs WHERE and NULL behavior.
-
-## Day 02 Topic 5 — ON vs WHERE challenge assigned (2026-10-17)
-
-- Business problem: return every customer and paid 2026 order count and revenue; include customers with no qualifying orders.
-- Example customers Ava, Ben, Chloe, Diego; expected paid_orders 2/0/1/0 and paid_revenue 250/0/200/0.
-- Focus: put right-table filters in ON to preserve unmatched customers; use COUNT(order_id), COALESCE(SUM(amount),0), GROUP BY.
-- Challenge pending, no reference solution shared. Final Day 2 interview check still required before marking day completed.
+| Challenge | Status |
+|---|---|
+| Self JOIN | Passed on corrected attempt |
+| FULL OUTER JOIN | Attempted; solution shared, not passed |
+| CROSS JOIN | Partial attempt; solution shared, not passed |
+| Non-equi JOIN | No attempt; solution shared, not passed |
+| ON vs WHERE | Pending, no solution shared |
 
 ## Assessment rules
 - **Correctness:** Query matches the requirement and expected result.

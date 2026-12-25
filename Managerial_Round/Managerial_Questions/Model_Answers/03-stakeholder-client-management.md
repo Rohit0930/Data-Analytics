@@ -60,6 +60,8 @@ I ask questions in this order:
 
 Then I write a one-page requirements note, or a quick mockup, and get sign-off before building. On ITC, this became the 30+ KPI dictionary.
 
+**Short spoken version (45–60 seconds):** "First I clarify the business problem and the decision the dashboard should support. Next, I agree the success metrics and KPI definitions. Then I review the data sources and flag any gaps. After that I share a wireframe, test a prototype on sample data, and start building once the stakeholder signs off."
+
 ---
 
 ## 5. Tell me about a time you pushed back on a senior stakeholder.
@@ -82,6 +84,8 @@ Then I write a one-page requirements note, or a quick mockup, and get sign-off b
 4. **Document it** in the KPI dictionary, with an owner.
 
 This kind of definition work was central to the Dell single source of truth and the ITC KPI framework.
+
+**Follow-up: what if they still disagree?** "I'd show both calculations side by side, with the rules, the sources and how each one affects decisions. If both are valid, we keep two clearly named metrics. If the business needs one, I take my recommendation to the metric owner for the final decision, document it and get sign-off before publishing. I never pick the version just because it looks better."
 
 ---
 

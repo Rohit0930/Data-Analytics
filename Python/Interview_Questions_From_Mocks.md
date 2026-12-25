@@ -106,14 +106,7 @@ with DAG("dell_weekly", schedule="0 9 * * 1", catchup=False) as dag:
 ## Q7. Explain the Xiaomi reconciliation project (Mock 02, 2026-12-13)
 **Question:** Walk me through the financial reconciliation work: what were you reconciling, where did the data come from, and how did you build the matching?
 
-**Correct answer (aim for about 90 seconds, Problem → Solution → Result):**
-> "Xiaomi's finance team had to reconcile their own sales data, from their RAS system, against the files sent by each sales partner, to agree what each side owed. It was done manually in Excel with VLOOKUPs, took days every month, and errors were hard to trace.
-> I built a Python pipeline. Partners' Excel or CSV files go into a standard template; Python validates and cleans them, standardises order IDs, SKUs and region names, and loads them to PostgreSQL. SQL then matches both sides at order level with a full outer join and labels every order as matched, matched within tolerance, amount mismatch, only in RAS, or only in the partner file.
-> Power BI shows the result by region, state and city, and finance can drill down to the exact orders and SKUs causing a gap. Row-level security limits each regional manager to their region.
-> The result: [add your real number, e.g. reconciliation time went from 3 days to a few hours], and finance spends time on exceptions instead of matching."
-
-- Say what *you* did ("I built", "I designed"), not "we".
-- Have one number ready.
+**Correct answer:** [Reconciliation story, Q1](../Managerial_Round/Managerial_Questions/My_Stories/my-stories-3-xiaomi.md). Say what *you* did ("I built"), and keep the numbers the same every time.
 
 ---
 

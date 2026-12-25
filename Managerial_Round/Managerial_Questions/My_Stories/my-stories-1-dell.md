@@ -131,3 +131,9 @@ Second, to check rep follow-up: how many opportunities each rep created from tar
 ## Q18: What would you do differently?
 
 "At first, I loaded all the raw data straight into Power BI, and every click took five to ten seconds. I then redesigned it as a star schema, aggregated in Python to the grain leaders needed, and the dashboard became fast. If I did it again, I'd design the data model and the grain first, before loading anything into Power BI, instead of finding the problem after the first build."
+
+---
+
+## Q19: How did you check the aggregated data was correct?
+
+"I calculated the same KPIs in SQL directly from the source data and compared them with the numbers in Power BI at the same reporting level. That showed whether the transformations and the report calculations agreed. I designed the aggregation around the KPIs and dimensions leaders used, so rows were grouped, not dropped."

@@ -2,12 +2,7 @@
 
 Practised 25 Dec 2026. Example numbers are made up for practice.
 
-| # | Scenario | First try | Fix next time |
-|---|---|---|---|
-| SC1 | New customers up, repeat purchases down | 3/5, then 4/5 | Say the mix effect early; end with a recommendation |
-| SC9 | Who is likely to stop buying? | 3/5 | Give a clear rule, rank by value, back-test it |
-| SC4 | Retention % in DAX | 3/5 | Numerator = active in **both** months |
-| SC13 | Cohort retention table in SQL | 3/5 | Compare with the cohort month, not with LAG; learn FIRST_VALUE |
+**To revise:** cover the correct answer, say yours out loud, then compare.
 
 ---
 
@@ -15,7 +10,17 @@ Practised 25 Dec 2026. Example numbers are made up for practice.
 
 **Type 1:** this number changed, why?
 
-**Say first:** "I'd check whether repeat behaviour really got worse, or whether many new customers are just diluting the rate."
+### Correct answer (say this)
+
+"First I'd clarify what we're comparing: last month, last quarter or last year, and whether it's the repeat rate or the repeat count. Then I'd check the data for a late refresh, a wrong filter or duplicate customer IDs.
+
+Next I'd check the mix effect. New customers haven't had time to buy again, so a flood of them pulls the repeat rate down even if nobody's behaviour changed. To compare fairly, I'd look at each cohort's 90-day repeat rate.
+
+If newer cohorts really are worse, I'd segment by channel, first product and first-order discount to find where the drop is. A common cause is customers who came only for a big offer.
+
+Then I'd recommend an action, such as moving budget to channels with better repeat rates and sending a second-purchase offer, and I'd track the 90-day repeat rate."
+
+### Steps and details
 
 1. **Clarify:** compared with last month, quarter or year? Is it the repeat rate or the repeat count?
 2. **Check the data:** late refresh, missing table, wrong filter, duplicate customer IDs.
@@ -36,7 +41,17 @@ Practised 25 Dec 2026. Example numbers are made up for practice.
 
 **Type 2:** find who's at risk.
 
-**Say first:** "I'd compare each customer's silence with their own normal gap between purchases, then rank them by value."
+### Correct answer (say this)
+
+"I'd compare each customer's silence with their own normal gap between purchases, then rank them by value.
+
+First I'd agree what 'stopped' means, for example no purchase in 90 days. Then I'd look at the signals: longer gaps, falling spend, fewer categories, and returns or complaints.
+
+My starting rule would be to flag anyone silent for more than twice their usual gap, with at least three purchases. I'd test it on data from six months ago, to see whether flagged customers really stopped more often than the others.
+
+I'd present one headline, such as how many customers and how much revenue are at risk, then a short list of the high-value ones, with an action for each group."
+
+### Steps and details
 
 1. **Define** "stopped", for example no purchase in 90 days.
 2. **Signals:** longer gaps, falling spend, fewer categories, returns or complaints.
@@ -44,6 +59,39 @@ Practised 25 Dec 2026. Example numbers are made up for practice.
 4. **Test:** apply the rule to data from 6 months ago. Did the flagged customers stop more often than the others?
 5. **Rank** by customer value.
 6. **Act:** one headline ("800 customers worth ₹40 lakh are at risk"), a short list, one action per group.
+
+**SQL for the rule** (replace the date with your report date)
+
+```sql
+-- At risk = silent for more than 2x the customer's own usual gap
+WITH days AS (
+    SELECT customer_id, order_date, SUM(amount) AS amount
+    FROM orders
+    GROUP BY customer_id, order_date              -- one row per buying day
+),
+gaps AS (
+    SELECT customer_id, order_date, amount,
+           order_date - LAG(order_date) OVER (
+               PARTITION BY customer_id ORDER BY order_date) AS gap_days
+    FROM days
+),
+profile AS (
+    SELECT customer_id,
+           MAX(order_date) AS last_order,
+           COUNT(*)        AS buying_days,
+           SUM(amount)     AS total_spend,
+           AVG(gap_days)   AS avg_gap
+    FROM gaps
+    GROUP BY customer_id
+)
+SELECT customer_id, last_order, total_spend,
+       DATE '2026-12-25' - last_order AS days_silent,
+       ROUND(avg_gap, 1)              AS usual_gap
+FROM profile
+WHERE buying_days >= 3                            -- need enough history
+  AND DATE '2026-12-25' - last_order > 2 * avg_gap
+ORDER BY total_spend DESC;
+```
 
 **Remember:** use the gap per customer, not an average for everyone. Weekly buyer, silent 4 weeks: flag. Yearly buyer, silent 4 weeks: normal.
 
@@ -53,7 +101,15 @@ Practised 25 Dec 2026. Example numbers are made up for practice.
 
 **Type 3:** build or fix this.
 
-**Say first:** "Customers active in both months, divided by customers active last month."
+### Correct answer (say this)
+
+"Retention is customers active in both months, divided by customers active last month.
+
+In DAX, I use VALUES to get this month's customers. I use CALCULATETABLE with PREVIOUSMONTH to get last month's customers. INTERSECT keeps the customers in both lists, and COUNTROWS counts them. Then DIVIDE gives the percentage and avoids a divide-by-zero error.
+
+I'd show completed months only, because the current month always looks low, and I need a marked date table. To check it, I'd compare one month with a SQL query."
+
+### Steps and details
 
 ```dax
 Retention % =
@@ -85,7 +141,15 @@ RETURN
 
 **Type 3:** build or fix this.
 
-**Say first:** "I find each customer's first purchase month, count the months from there to each later purchase, and divide by the cohort's starting size."
+### Correct answer (say this)
+
+"I find each customer's first purchase month, count the months from there to each later purchase, and divide by the cohort's starting size.
+
+The first CTE uses MIN of order date with DATE_TRUNC to get the cohort month. The second joins every order back to it and works out the month number: the year difference times twelve, plus the month difference. Then I count distinct customers per cohort and month number, and divide by the month 0 count using FIRST_VALUE.
+
+Month 0 is always 100%, which is a quick check. Recent cohorts have fewer months, so I leave those cells blank, not zero."
+
+### Steps and details
 
 **Grain:** one row per cohort month and month number.
 
@@ -140,3 +204,14 @@ ORDER BY cohort_month, month_no;
 **Check it:** month 0 is always 100%. The month 0 customers across all cohorts add up to the total number of unique customers.
 
 **How to read it:** down a column, are newer cohorts better or worse? Across a row, where do customers drop off?
+
+---
+
+## My practice scores
+
+| # | Scenario | First try | Fix next time |
+|---|---|---|---|
+| SC1 | New customers up, repeat purchases down | 3/5, then 4/5 | Say the mix effect early; end with a recommendation |
+| SC9 | Who is likely to stop buying? | 3/5 | Give a clear rule, rank by value, back-test it |
+| SC4 | Retention % in DAX | 3/5 | Numerator = active in **both** months |
+| SC13 | Cohort retention table in SQL | 3/5 | Compare with the cohort month, not with LAG; learn FIRST_VALUE |

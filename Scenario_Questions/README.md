@@ -1,6 +1,6 @@
 # Scenario-Based Questions
 
-Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and marketing analytics. Each has a model answer, how I answered, and what to fix.
+Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and marketing analytics. Each has the correct answer to say, the steps or code, edge cases and follow-ups.
 
 ## Pick the question type, then follow its steps
 
@@ -16,4 +16,4 @@ Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and mar
 | Block | Topic | Scenarios | Status |
 |---|---|---|---|
 | 1 | [Customer behaviour and retention](Block_01_Customer_Behaviour_and_Retention.md) | SC1, SC9, SC4, SC13 | Done 25 Dec 2026 |
-| 2 | SQL | SC2, SC6, SC14, SC15 | Next |
+| 2 | [SQL](Block_02_SQL.md) | SC2, SC6, SC14, SC15 | Done 25 Dec 2026 |

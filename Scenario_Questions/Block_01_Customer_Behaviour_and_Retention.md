@@ -1,6 +1,6 @@
 # Block 1: Customer Behaviour and Retention
 
-Practised 25 Dec 2026. Example numbers are made up for practice.
+Example numbers are made up for practice.
 
 **To revise:** cover the correct answer, say yours out loud, then compare.
 
@@ -204,14 +204,3 @@ ORDER BY cohort_month, month_no;
 **Check it:** month 0 is always 100%. The month 0 customers across all cohorts add up to the total number of unique customers.
 
 **How to read it:** down a column, are newer cohorts better or worse? Across a row, where do customers drop off?
-
----
-
-## My practice scores
-
-| # | Scenario | First try | Fix next time |
-|---|---|---|---|
-| SC1 | New customers up, repeat purchases down | 3/5, then 4/5 | Say the mix effect early; end with a recommendation |
-| SC9 | Who is likely to stop buying? | 3/5 | Give a clear rule, rank by value, back-test it |
-| SC4 | Retention % in DAX | 3/5 | Numerator = active in **both** months |
-| SC13 | Cohort retention table in SQL | 3/5 | Compare with the cohort month, not with LAG; learn FIRST_VALUE |

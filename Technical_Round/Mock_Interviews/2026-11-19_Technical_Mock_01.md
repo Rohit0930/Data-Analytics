@@ -41,8 +41,8 @@
 6. **Basics:** ARIMA p/d/q; ranking functions with ties.
 7. **Delivery:** reduce "uh", "means", "different different"; pause instead of filling.
 
-## Intro rewrite (practise aloud, under 60 seconds)
-> I'm Rohit, a Senior Business Consultant at Quation with about seven years in data analytics and BI. I mostly work with SQL, Python, Power BI and Airflow, building pipelines and dashboards that business teams use for decisions. Right now I'm running campaign analytics for a retail jewellery brand, and before that I built an ARR snowball dashboard for a SaaS client and automated reporting that cut reporting time by about 40%. I've worked across retail, FMCG, tech and automobile clients, so I'm comfortable picking up a new domain quickly.
+## Intro
+Use the final version: [my-introduction.md](../../Managerial_Round/Managerial_Questions/My_Stories/my-introduction.md)
 
 ## Homework before next mock
 - [ ] Rewrite and record the intro

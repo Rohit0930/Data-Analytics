@@ -19,4 +19,4 @@ This folder is the live study notebook for advanced SQL, business analytics scen
 - Update the lesson note with corrected solutions **after** review.
 - Update the progress tracker as topics are completed.
 
-**Current status:** Day 01 completed; Day 02 in progress. Self JOIN employee–manager challenge awaiting submission; reference solution withheld.
+**Current status:** see [Progress_Tracker.md](Progress_Tracker.md).

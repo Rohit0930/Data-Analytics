@@ -57,7 +57,7 @@ CALCULATE (
 - Prepare the model: clear table/column names, descriptions, synonyms, hide technical columns, mark the Date table, set default summarisation.
 - Use AI instructions and verified answers for the most common questions.
 - Validate: test the top 20 business questions and compare against existing reports before release.
-- Quantify the 40%: e.g. "ad hoc requests went from ~10 hours a week to ~6".
+- For the 40%, use one answer only: [Project deep dives, Q2](../../../Managerial_Round/Managerial_Questions/Model_Answers/02-project-deep-dives.md).
 
 ---
 

@@ -1,0 +1,19 @@
+# Scenario-Based Questions
+
+Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and marketing analytics. Each has a model answer, how I answered, and what to fix.
+
+## Pick the question type, then follow its steps
+
+| Type | Sounds like | Steps |
+|---|---|---|
+| 1. This number changed, why? | "Sales are up but profit is down" | Clarify → check data → break it down → segment → find the cause → recommend |
+| 2. Find who's at risk | "Which customers will stop buying?" | Define → signals → rule → test → rank → act |
+| 3. Build or fix this | "Write a query / measure / pipeline for..." | One-line answer → grain → approach → edge cases → how I'd check it |
+| 4. Did it work? | "Was the campaign a success?" | Compare with a control group → measure the lift → check it isn't chance → work out the profit |
+
+## Progress
+
+| Block | Topic | Scenarios | Status |
+|---|---|---|---|
+| 1 | [Customer behaviour and retention](Block_01_Customer_Behaviour_and_Retention.md) | SC1, SC9, SC4, SC13 | Done 25 Dec 2026 |
+| 2 | SQL | SC2, SC6, SC14, SC15 | Next |

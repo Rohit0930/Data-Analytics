@@ -11,3 +11,6 @@ Personal knowledge base for SQL, Python, Power BI and interview preparation
 ## Other prep
 - [System Design](System_Design/) — mastery guide, question bank, domain questions
 - [Python coach](Python/Coach/) — coach prompt, syntax tracker, revision notes
+
+## Scenario practice
+- [Scenario Questions](Scenario_Questions/README.md) — real interview scenarios with frameworks, model answers and what to fix

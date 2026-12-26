@@ -19,3 +19,4 @@ Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and mar
 | 2 | [SQL](Block_02_SQL.md) | SC2, SC6, SC14, SC15 | Done 25 Dec 2026 |
 | 3 | [Power BI modelling and DAX](Block_03_Power_BI_Modelling_and_DAX.md) | SC8, SC11, SC5, SC10 | Done 26 Dec 2026 |
 | 4 | [Power BI data, refresh, migration and speed](Block_04_Power_BI_Data_Refresh_and_Migration.md) | SC3, SC7, SC12, SC16 | Done 26 Dec 2026 |
+| 6 | [Campaign analytics](Block_06_Campaign_Analytics.md) | SC17 done; SC18, SC19, SC20 next | In progress |

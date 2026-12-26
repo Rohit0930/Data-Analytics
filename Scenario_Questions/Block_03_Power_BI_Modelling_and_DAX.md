@@ -159,3 +159,74 @@ SUMX ( Bridge, Bridge[Share] * RELATED ( Accounts[Balance] ) )
 ### Follow-ups
 - **Why CROSSFILTER instead of two-way filtering in the model?** "It turns on two-way filtering only inside this measure. Doing it for the whole model can slow the report and give confusing totals."
 - **Why not always divide by 2?** "Three people may share an account, or the split may be 70–30. The share has to come from the business."
+
+---
+
+## SC5. The model has many calculated columns and complex relationships. How do you optimise it?
+
+### Correct answer (say this)
+
+"I measure first, because slow visuals, a large file and a slow refresh have different causes.
+
+I use Performance Analyzer for slow visuals and DAX Studio's VertiPaq Analyzer to see which columns take the most memory. Then I remove columns nobody uses, move row-level calculations to SQL or Power Query, and replace calculated columns that only feed totals with measures.
+
+After that I simplify the model to a star schema with one-way filters, and check that the key totals haven't changed."
+
+**Remember:** measure → remove → move upstream → measures → star schema → check.
+
+### Which tool for which problem
+
+| Problem | Tool | What to look for |
+|---|---|---|
+| A visual is slow | Performance Analyzer | DAX query time against visual display time |
+| The file is large | DAX Studio, VertiPaq Analyzer | The columns using the most memory |
+| A measure is slow | DAX Studio, Server Timings | Formula engine against storage engine time |
+| Refresh is slow | Power Query | Whether query folding works, slow sources, heavy steps |
+| Rules are broken | Tabular Editor, Best Practice Analyzer | Unused columns, two-way filters |
+
+### Calculated column or measure?
+
+| | Calculated column | Measure |
+|---|---|---|
+| When it's calculated | At refresh | When a visual asks for it |
+| Stored in the file | Yes, so the file gets bigger | No, only the formula is saved |
+| Use it for | Slicers, axes, fixed groups such as age band | Totals, %, year on year, ratios |
+
+**Better than a calculated column:** create it in SQL or Power Query. It usually compresses better, and every report can use it.
+
+### Storage engine and formula engine
+- **Storage engine:** reads and adds up data from memory. It's fast and uses several processor cores.
+- **Formula engine:** does the complex logic. It works on one core, so a slow measure often spends most of its time here.
+
+Both are about **query speed**. Calculated columns are about **memory and refresh time**.
+
+### The conversation
+
+> **Interviewer:** "The model has many calculated columns and complex relationships. The file is large and refresh is slow. How would you optimise it?"
+>
+> **You:** "Is the main complaint the file size, the refresh time or slow visuals? Each has a different cause."
+>
+> **Interviewer:** "File size and refresh."
+>
+> **You:** "Then I'd start with VertiPaq Analyzer in DAX Studio to find the biggest columns. How many calculated columns are there, and does anyone use all of them?"
+>
+> **Interviewer:** "About 40. We don't know who uses them."
+>
+> **You:** "I'd check visuals, measures, relationships, sort-by columns and row-level security, and remove the ones nobody uses. For the rest: if it's fixed for each row, I'd move it to SQL. If it only feeds a total or a %, I'd make it a measure."
+>
+> **Interviewer:** "What else makes the file large?"
+>
+> **You:** "Columns with many different values, such as date with time, long IDs and decimals. I'd split date and time, round decimals and drop IDs nobody needs. I'd also turn off auto date/time, because it creates a hidden date table for every date column."
+>
+> **Interviewer:** "And the complex relationships?"
+>
+> **You:** "I'd move to a star schema: facts in the middle, dimensions around them, one-way filters, and no fact joined to another fact."
+>
+> **Interviewer:** "How do you know you haven't broken anything?"
+>
+> **You:** "I save the key totals before I start and compare them after each change. I also report file size, refresh time and page load, before and after."
+
+### Follow-ups
+- **Does removing visuals make the file smaller?** "Not really. It makes the page load faster, because fewer queries run. File size comes from the data."
+- **What if the source is slow?** "I'd check that Power Query steps fold back to the source, filter early, load only the columns I need, and use incremental refresh for large tables."
+- **When would you keep a calculated column?** "When users need it on a slicer or axis and I can't create it in the source or Power Query."

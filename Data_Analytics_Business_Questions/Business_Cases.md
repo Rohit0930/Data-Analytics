@@ -193,3 +193,95 @@ Together they must add up to the total change, which is my check. Then I'd segme
 - **Units and prices are the same, but revenue fell. Why?** "It's mix. Customers bought more of the cheaper product and less of the expensive one. For example, A falls from 100 to 80 units and B rises from 100 to 120. Units stay at 200, but revenue drops from ₹15,000 to ₹14,000."
 - **Is mix about new and retained customers?** "No, here it means the product mix. New versus retained customers is the next cut, to explain why the mix changed."
 - **What about new products?** "They have no old price, so I show them as a separate bar in the bridge."
+
+---
+
+## Q4. Revenue dropped 15% last month. How would you investigate?
+
+### Questions to ask the interviewer
+
+| Ask | Why it matters |
+|---|---|
+| Compared with which period? | Against the previous month, seasonality alone can explain it |
+| Is it the whole business, or one region, product or channel? | Tells you where to look first |
+| Did all the sales data load, and is revenue defined the same way? | A missing file or a change from gross to net can look like a drop |
+| Was there a one-off large order last year? | It makes this year look worse than it is |
+| Did prices, stores, platforms or promotions change? | These are the main causes inside the company |
+
+**Careful:** don't ask about a write-off here. A write-off is a cost, so it lowers profit, not revenue.
+
+### The conversation
+
+> **Interviewer:** "Revenue dropped 15% last month. How would you investigate?"
+>
+> **You:** "Can I clarify a few things first? Which period is it compared with?"
+>
+> **Interviewer:** "The same month last year. Revenue went from ₹10 crore to ₹8.5 crore."
+>
+> **You:** "Good, so seasonality is mostly ruled out. Is the drop across the whole business, or in one region, product or channel?"
+>
+> **Interviewer:** "I only have the total. You tell me where it is."
+>
+> **You:** "Then I'd first check the drop is real. Did all the sales data load for both months, is revenue defined the same way, and was there any one-off large order last year?"
+>
+> **Interviewer:** "All the data loaded, the definition is the same, and there was no bulk order."
+>
+> **You:** "Next I'd break revenue into its parts: customers, times orders per customer, times average order value. Can I see those three?"
+>
+> **Interviewer:** "Customers went from 50,000 to 42,500. Orders per customer stayed at 2, and average order value stayed at ₹1,000."
+>
+> **You:** "Then customers explain the full drop. They fell by 7,500, or 15%, and the other two didn't change. Can I see customers by platform, by region, and by new versus returning?"
+>
+> **Interviewer:** "We're selling on the same platforms, and every region is down by a similar amount. New customers went from 20,000 to 13,000. Returning customers went from 30,000 to 29,500."
+>
+> **You:** "So the problem is new customers. They fell 35%, and that's 7,000 of the 7,500 lost, about 93% of the drop. Now I'd look for causes. Inside the company: did prices or stores change, or did we stop or cut any promotion? Outside: did a competitor launch a big offer, or did demand fall?"
+>
+> **Interviewer:** "Prices and stores are the same, and nothing changed in the market. We didn't stop promotions, but we cut the paid ads budget from ₹60 lakh to ₹25 lakh a month."
+>
+> **You:** "Can I see new customers by source?"
+>
+> **Interviewer:** "Paid ads fell from 12,000 to 5,500. Organic search fell from 5,000 to 4,700, and referrals from 3,000 to 2,800."
+>
+> **You:** "Then the ad cut looks like the main cause. We lost 6,500 customers from paid ads. At 2 orders of ₹1,000 each, that's ₹1.3 crore, about 87% of the ₹1.5 crore drop. What margin do we earn on each sale?"
+>
+> **Interviewer:** "40%."
+>
+> **You:** "Then we lost about ₹52 lakh of profit to save ₹35 lakh of ad spend. The cut cost us about ₹17 lakh a month more than it saved."
+>
+> **Interviewer:** "So what would you recommend?"
+>
+> **You:** "First I'd confirm that new customers fell right after the budget was cut. Then I'd bring the budget back in steps, starting with the best-performing ads, and leave a few regions unchanged to compare. I'd track new customers, cost per new customer and profit every week."
+
+### The numbers
+
+| | Last year | This year | Change |
+|---|---:|---:|---:|
+| Customers | 50,000 | 42,500 | −7,500 |
+| Orders per customer | 2 | 2 | 0 |
+| Average order value | ₹1,000 | ₹1,000 | 0 |
+| **Revenue** | **₹10 crore** | **₹8.5 crore** | **−₹1.5 crore** |
+
+| Customers | Last year | This year | Change |
+|---|---:|---:|---:|
+| New, from paid ads | 12,000 | 5,500 | −6,500 |
+| New, from organic search | 5,000 | 4,700 | −300 |
+| New, from referrals | 3,000 | 2,800 | −200 |
+| Returning | 30,000 | 29,500 | −500 |
+| **Total** | **50,000** | **42,500** | **−7,500** |
+
+| Was the ad cut worth it? | Amount per month |
+|---|---:|
+| Profit lost: ₹1.3 crore × 40% | ₹52 lakh |
+| Ad spend saved | ₹35 lakh |
+| **Net effect** | **−₹17 lakh** |
+
+### Correct answer (say this)
+
+"I'd clarify the period and scope, then check that the data is complete and defined the same way. Next I'd break revenue into customers, orders per customer and average order value to see which part fell.
+
+Then I'd segment that part by region, channel, product, and new versus returning customers. Once I know where the drop is, I'd test causes inside and outside the company, put a rupee value on each one, and recommend an action with a metric to track."
+
+### Follow-ups
+- **What if the margin were only 20%?** "Then the lost profit is ₹26 lakh, less than the ₹35 lakh saved, so the cut would be the right decision. The break-even margin is about 27%."
+- **How do you know the ad cut caused it?** "The timing and the source both point to it, but that isn't proof. I'd bring the budget back in some regions only, and compare them with the others."
+- **What about the other ₹20 lakh?** "It comes from small falls in organic, referral and returning customers. I'd watch them, but they aren't the priority."

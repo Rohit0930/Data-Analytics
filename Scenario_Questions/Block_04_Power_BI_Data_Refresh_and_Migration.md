@@ -215,3 +215,73 @@ ORDER BY 1;
 - **What about deleted rows?** "They disappear only when their partition is refreshed. I'd ask the source to mark rows as deleted instead of removing them."
 - **What if the query doesn't fold?** "Power BI may read the whole table and filter it afterwards, so refresh stays slow. I'd filter in a SQL view or move the step that breaks folding."
 - **What else would you check for a 3-hour refresh?** "Unused columns, calculated columns, slow source queries and missing indexes."
+
+---
+
+## SC12. A client moves Excel reports to Power BI with the same calculations. How do you check they're correct?
+
+### Correct answer (say this)
+
+"Before building, I write down every Excel calculation, including hidden sheets, manual changes and filters, and get the owner to confirm them.
+
+Then I run both reports on the same frozen data and compare from top to bottom: row counts, grand total, then month, region and product. I go down to single rows only where something doesn't match.
+
+I agree the allowed difference with the client, run both reports side by side for one or two cycles, and get sign-off before going live. If Excel turns out to be wrong, I show the client and let them decide. I don't fix it silently."
+
+**Remember:** document → freeze the data → compare top to bottom → run in parallel → sign-off.
+
+### Compare in this order
+
+| Level | What to compare | Only go deeper if it differs |
+|---|---|---|
+| 1 | Row count | ↓ |
+| 2 | Grand total for each KPI | ↓ |
+| 3 | By month, region and product | ↓ |
+| 4 | Single rows in the part that differs | Find the cause |
+
+Also test filters, blanks, returns and the first month of the year. A matching grand total can hide two mistakes that cancel out, so always check level 3 too.
+
+### Why Excel and Power BI often differ
+
+| Cause | Example |
+|---|---|
+| Average of averages | Store A: 10 orders, average ₹100. Store B: 90 orders, average ₹200. Excel's average of the two is ₹150. The true average is ₹190 |
+| Rounding | Three rows of 10.4: rounding each gives 30, rounding the total gives 31 |
+| Manual changes | Someone typed a number over a formula |
+| VLOOKUP | It takes only the first match. A join returns every match |
+| Hidden or filtered rows | SUM includes them, SUBTOTAL can leave them out |
+| Dates saved as text | Power BI may read them wrongly or leave them blank |
+
+### The conversation
+
+> **Interviewer:** "A client wants to move their Excel reports to Power BI without changing any calculations. How would you check the new reports are correct?"
+>
+> **You:** "Who owns the Excel file, and does anyone change numbers by hand?"
+>
+> **Interviewer:** "The finance manager owns it. Yes, a few numbers are adjusted every month."
+>
+> **You:** "Then I'd document every formula and adjustment first, and get finance to confirm the list. The adjustments need their own small table, so they aren't lost."
+>
+> **Interviewer:** "And how do you compare?"
+>
+> **You:** "I freeze one dataset and run both on it. Then I go top to bottom: row count, grand total, then month, region and product. Where something differs, I go down to the rows."
+>
+> **Interviewer:** "Excel shows an average order value of ₹150. Power BI shows ₹190. Which is right?"
+>
+> **You:** "I'd check whether Excel averages the store averages. If it does, ₹190 is the true average, because the bigger store counts for more. But the client asked for no changes, so I'd reproduce ₹150, show them the difference, and let them decide which to use. Then I'd write down the decision."
+>
+> **Interviewer:** "When do you go live?"
+>
+> **You:** "After both reports have matched for one or two cycles and finance has signed off. I'd keep the Excel file as a backup for a while."
+
+### Excel formula for the check
+
+```excel
+=IF(ABS(B2 - C2) <= 1, "OK", "CHECK")
+```
+
+B2 is the Excel number and C2 is the Power BI number. The allowed difference of 1 is only an example, so agree it with the client.
+
+### Follow-ups
+- **What if they need it live in one week?** "I'd move the most used report first, with full checks, and move the others after it. I wouldn't skip the comparison."
+- **How do users learn to trust it?** "I show them the side-by-side comparison, and let them drill from a total down to the rows."

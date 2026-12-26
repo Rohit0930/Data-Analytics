@@ -106,3 +106,92 @@ FROM eligible;
 ### Follow-ups
 - **What if the list is too big for the budget?** "I'd rank by expected value, such as past spend and how likely they are to come back, and take the top of the list. I'd still choose the control group at random from that same group."
 - **What if marketing's rule leaves out valuable customers?** "I'd check who each step removes and what they're worth. If a rule drops many high-value customers, I'd show marketing the number and suggest another way to reach them."
+
+---
+
+## SC18. Marketing says the campaign made ₹1 crore. How do you check its real impact?
+
+### Correct answer (say this)
+
+"₹1 crore is the total revenue from everyone we messaged. Some of them would have bought anyway, and the control group shows how many.
+
+The target group converted at 5% and the control group at 4%, so the campaign added 1 percentage point. On 80,000 customers, that's 800 extra buyers, not 4,000.
+
+At ₹2,500 per order, the real extra revenue is ₹20 lakh. With a 40% margin that's ₹8 lakh of profit, and the campaign cost ₹5 lakh. So it did make money, about ₹3 lakh, but far less than marketing claimed."
+
+**Remember:** target rate − control rate → × target customers → × order value → × margin → − cost.
+
+### Step by step
+
+| Step | Calculation | Result |
+|---|---|---:|
+| Target conversion | 4,000 ÷ 80,000 | 5% |
+| Control conversion | 800 ÷ 20,000 | 4% |
+| Lift | 5% − 4% | 1 percentage point |
+| Extra buyers | 80,000 × 1% | 800 |
+| Extra revenue | 800 × ₹2,500 | ₹20 lakh |
+| Extra profit | ₹20 lakh × 40% | ₹8 lakh |
+| Campaign cost | | ₹5 lakh |
+| **Net profit** | ₹8 lakh − ₹5 lakh | **₹3 lakh** |
+| **ROI** | ₹3 lakh ÷ ₹5 lakh | **60%** |
+
+**Percentage points or percent?** The lift is 1 percentage **point**. Compared with the control's 4%, that's a 25% increase. Say which one you mean.
+
+### SQL
+
+```sql
+WITH buyers AS (                                    -- one row per buyer
+    SELECT DISTINCT customer_id
+    FROM orders
+    WHERE order_date BETWEEN DATE '2026-12-01' AND DATE '2026-12-14'
+),
+g AS (
+    SELECT a.test_group,
+           COUNT(*)                                 AS customers,
+           COUNT(b.customer_id)                     AS buyers,
+           1.0 * COUNT(b.customer_id) / COUNT(*)    AS conv_rate
+    FROM campaign_audience a
+    LEFT JOIN buyers b ON b.customer_id = a.customer_id
+    GROUP BY a.test_group
+)
+SELECT ROUND(100 * t.conv_rate, 2)                             AS target_pct,
+       ROUND(100 * c.conv_rate, 2)                             AS control_pct,
+       ROUND(100 * (t.conv_rate - c.conv_rate), 2)             AS lift_points,
+       ROUND((t.conv_rate - c.conv_rate) * t.customers)        AS extra_buyers
+FROM g t
+JOIN g c ON c.test_group = 'control'
+WHERE t.test_group = 'target';
+```
+
+**Why LEFT JOIN?** It keeps the customers who didn't buy. Without them, both groups would show 100% conversion.
+
+### The conversation
+
+> **Interviewer:** "We messaged 80,000 customers and 4,000 bought at ₹2,500 each, so the campaign made ₹1 crore. Do you agree?"
+>
+> **You:** "That's the total, not what the campaign added. Did we keep a control group, and was it chosen at random?"
+>
+> **Interviewer:** "Yes, 20,000 customers at random. 800 of them bought."
+>
+> **You:** "So 4% buy without any message, against 5% with it. The campaign added 1 point, or 800 buyers. That's ₹20 lakh of extra revenue."
+>
+> **Interviewer:** "Was it worth the ₹5 lakh?"
+>
+> **You:** "What margin do we make?"
+>
+> **Interviewer:** "40%."
+>
+> **You:** "Then we earned ₹8 lakh of extra profit for ₹5 lakh. That's ₹3 lakh net, a 60% return. We needed 500 extra buyers to cover the cost, and we got about 800."
+>
+> **Interviewer:** "Could the 1 point be luck?"
+>
+> **You:** "With groups this large, it's very unlikely. The real lift is probably between 0.7 and 1.3 points, and even the low end covers the cost."
+>
+> **Interviewer:** "How would you tell marketing?"
+>
+> **You:** "I'd start with the good news: the campaign made money. Then I'd explain that ₹20 lakh is the part we can credit to it, and suggest using that number to compare campaigns."
+
+### Follow-ups
+- **Should you count only customers who opened the message?** "No. People who open messages are already more interested. I count everyone in the target group and compare them with everyone in the control group."
+- **What if there was no control group?** "Then I can only estimate. I'd compare with similar customers who weren't messaged, before and after the campaign, say clearly that it's an estimate, and ask for a control group next time."
+- **What could make the result wrong?** "The control group got another campaign, sales were counted for too few days, or customers simply bought earlier than planned. I'd check sales in the weeks after too."

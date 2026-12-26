@@ -17,3 +17,4 @@ Real interview scenarios across SQL, Power BI, Python, Airflow, campaign and mar
 |---|---|---|---|
 | 1 | [Customer behaviour and retention](Block_01_Customer_Behaviour_and_Retention.md) | SC1, SC9, SC4, SC13 | Done 25 Dec 2026 |
 | 2 | [SQL](Block_02_SQL.md) | SC2, SC6, SC14, SC15 | Done 25 Dec 2026 |
+| 3 | [Power BI modelling and DAX](Block_03_Power_BI_Modelling_and_DAX.md) | SC8, SC11 done; SC5, SC10 next | In progress |

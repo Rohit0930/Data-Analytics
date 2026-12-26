@@ -540,3 +540,80 @@ I'd move budget in steps from the saturated channel to the one where an extra cu
 - **LinkedIn has expensive leads. Is it a bad channel?** "No. Its leads cost more, but 20% become customers, so cost per customer is close to Google's."
 - **Then why not put more money in LinkedIn?** "Because the last money we added brought customers at about ₹10,000 each, and we earn ₹10,000. More spend there would add no profit."
 - **Would you stop Facebook completely?** "No. At ₹12 lakh last year it brought 160 customers and made about ₹4 lakh. The problem is the extra spend."
+
+---
+
+## Q8. A campaign generated a lot of leads but very little revenue. What would you look at?
+
+### Questions to ask the interviewer
+
+| Ask | Why it matters |
+|---|---|
+| How old are the leads, and how long does a sale normally take? | A young campaign always looks bad, because leads need time to convert |
+| Is it one region or all regions? | Tells you where to look first |
+| Which campaign are we comparing it with? | "Very little" needs a normal campaign as a reference, at the same age |
+| How is a lead defined? | A filled form is much weaker than a request for a call |
+
+### Break it down
+
+**Lead → qualified → followed up by sales → opportunity → won → revenue**
+
+For each stage: **this stage ÷ the stage before it**. Then compare with a normal campaign to find the leak.
+
+| Where it drops | What it usually means |
+|---|---|
+| Lead → qualified | Marketing reached the wrong people |
+| Qualified → followed up | Sales is too slow or doesn't have enough people |
+| Followed up → opportunity | Weak need, or a weak first call |
+| Opportunity → won | Price, competitor or product fit |
+| Won → revenue | Small customers or heavy discounts |
+
+### The conversation
+
+> **Interviewer:** "A campaign generated a lot of leads but very little revenue. What would you look at?"
+>
+> **You:** "Is it one region or all of them? And how old are the leads, compared with how long a sale normally takes?"
+>
+> **Interviewer:** "All regions. The leads are 3 months old, and a sale takes about 2 months."
+>
+> **You:** "So they've had enough time. I'd follow the funnel from lead to revenue and compare it with a normal campaign. Can I see the count at each stage for both?"
+>
+> **Interviewer:** "This campaign: 10,000 leads, 4,000 qualified, 1,600 followed up, 400 opportunities, 80 won, ₹40 lakh. The usual campaign: 4,000 leads, 1,600 qualified, 1,440 followed up, 360 opportunities, 72 won, ₹36 lakh."
+>
+> **You:** "Qualification is 40% in both, so lead quality is the same. Opportunities and wins also convert at the same rate. The leak is follow-up: sales followed up 40% of qualified leads, against 90% normally. How many salespeople do we have, and how many leads can each one handle?"
+>
+> **Interviewer:** "16 salespeople, about 100 leads each."
+>
+> **You:** "That's 1,600, exactly the number followed up. So sales was full, and 2,400 qualified leads were never contacted. The campaign brought more leads than the team could handle."
+>
+> **Interviewer:** "What did that cost us?"
+>
+> **You:** "At the usual 90%, we'd have followed up 3,600 leads. At the same conversion rates, that's 900 opportunities, 180 sales and ₹90 lakh. We got ₹40 lakh, so about ₹50 lakh was missed."
+>
+> **Interviewer:** "So what would you recommend?"
+>
+> **You:** "Now: call the 2,400 leads that weren't contacted, starting with the most valuable. They're older, so I'd expect fewer to convert. Next time: plan campaign size with sales capacity, release leads in batches, and score them so the best ones are called first. I'd track the share of leads followed up and the time to first call."
+
+### The numbers
+
+| Stage | This campaign | % of previous | Usual campaign | % of previous |
+|---|---:|---:|---:|---:|
+| Leads | 10,000 | – | 4,000 | – |
+| Qualified | 4,000 | 40% | 1,600 | 40% |
+| **Followed up** | **1,600** | **40%** | **1,440** | **90%** |
+| Opportunities | 400 | 25% | 360 | 25% |
+| Won | 80 | 20% | 72 | 20% |
+| Revenue at ₹50,000 per sale | ₹40 lakh | | ₹36 lakh | |
+
+### Correct answer (say this)
+
+"First I'd check the leads are old enough to have converted. Then I'd follow the funnel from lead to qualified, followed up, opportunity, won and revenue, and compare each conversion rate with a normal campaign to find the leak.
+
+If few leads qualify, marketing targeted the wrong people. If good leads aren't followed up, it's sales speed or capacity. If opportunities don't close, I'd look at price, competitors and fit.
+
+Then I'd put a revenue value on the leak and recommend a fix for that stage, instead of blaming the whole campaign."
+
+### Follow-ups
+- **Is it a marketing problem or a sales problem?** "Here it's a planning problem between the two. Marketing brought good leads, but nobody checked whether sales could handle them."
+- **What if only 10% of leads had qualified?** "Then I'd look at targeting: the audience, the message and the channel."
+- **What if everything converts normally but revenue is still low?** "Then the customers are small or heavily discounted. I'd check revenue per customer."

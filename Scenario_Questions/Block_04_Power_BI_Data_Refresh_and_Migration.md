@@ -163,6 +163,32 @@ ORDER BY 1;
 
 If 99% of the changes arrive within 30 days, use 30 days and handle the other 1% separately.
 
+### How to refresh only one old period
+
+**Think of drawers.** Incremental refresh splits the table by date, like a cabinet with one drawer per period. Each drawer is a **partition**. The daily refresh opens only the recent drawers. If an order from June changes, you want to refill only the June drawer, not the whole cabinet.
+
+**The XMLA endpoint** is a connection address for the model. It lets tools such as SQL Server Management Studio (SSMS) connect and refresh one partition. The normal Refresh button can't do that.
+
+**Step 1:** find which old months changed since yesterday.
+
+```sql
+SELECT DATE_TRUNC('month', order_date) AS changed_month,
+       COUNT(*) AS changed_rows
+FROM sales
+WHERE last_updated >= CURRENT_DATE - 1      -- changed since yesterday
+  AND order_date   <  CURRENT_DATE - 30     -- outside the refresh window
+GROUP BY 1
+ORDER BY 1;
+```
+
+**Step 2:** connect SSMS to the workspace address, open the table's partitions, and process only the partition that covers that month. Older data may be stored in larger partitions, such as a quarter or a year.
+
+**Step 3:** compare that month's total with the source.
+
+**Automate it:** a scheduled job, for example in Airflow, can run step 1 and refresh only the partitions it finds.
+
+**Licence:** incremental refresh works with Pro. The XMLA endpoint needs Premium, PPU or Fabric capacity. With only Pro, schedule a full reload at a quiet time.
+
 ### The conversation
 
 > **Interviewer:** "Your sales table has 5 years of data and refresh takes 3 hours. Some old records also get updated. What would you do?"

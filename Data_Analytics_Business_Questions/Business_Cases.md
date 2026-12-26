@@ -285,3 +285,84 @@ Then I'd segment that part by region, channel, product, and new versus returning
 - **What if the margin were only 20%?** "Then the lost profit is ₹26 lakh, less than the ₹35 lakh saved, so the cut would be the right decision. The break-even margin is about 27%."
 - **How do you know the ad cut caused it?** "The timing and the source both point to it, but that isn't proof. I'd bring the budget back in some regions only, and compare them with the others."
 - **What about the other ₹20 lakh?** "It comes from small falls in organic, referral and returning customers. I'd watch them, but they aren't the priority."
+
+---
+
+## Q5. The number of orders is up, but revenue is flat. What's happening?
+
+### Questions to ask the interviewer
+
+| Ask | Why it matters |
+|---|---|
+| Are both numbers for the same period, and compared with what? | Different periods can create a false gap |
+| Is it all of India and all channels, or one part? | Tells you where to look first |
+| Is the data correct, for example no duplicate or cancelled orders? | These raise the order count without adding revenue |
+| Did discounts, products or delivery rules change? | These change how much people spend per order |
+
+### Break it down
+
+- **Revenue = orders × average order value.** Orders are up and revenue is flat, so average order value must have fallen.
+- **Average order value = items per order × average price per item.**
+
+| Reason | Which number falls |
+|---|---|
+| Discounts: same products at a lower price | Average price per item |
+| Product mix: customers buy cheaper products | Average price per item |
+| Basket size: fewer items in each order | Items per order |
+
+**Careful:** the number of customers isn't the reason. Orders = customers × orders per customer, so customers are already counted inside orders.
+
+### The conversation
+
+> **Interviewer:** "The number of orders is up, but revenue is flat. What's happening?"
+>
+> **You:** "Are both numbers for the same period, and is it all of India or one region or channel?"
+>
+> **Interviewer:** "The same quarter last year, all of India, all channels. The data is correct."
+>
+> **You:** "Revenue is orders times average order value. If orders went up and revenue didn't move, average order value must have fallen. Can I see the numbers?"
+>
+> **Interviewer:** "Orders went from 1,00,000 to 1,20,000. Average order value went from ₹1,200 to ₹1,000. Revenue is ₹12 crore in both."
+>
+> **You:** "An order's value falls for three reasons: discounts, cheaper products or fewer items per order. Can I see items per order and average price per item? And did discounts change?"
+>
+> **Interviewer:** "Discounts are the same. Average price per item is still ₹400. Items per order fell from 3 to 2.5."
+>
+> **You:** "So it's basket size. Items per order fell about 17%, and price didn't change, so it isn't discounts or product mix. Did we change the free delivery limit, or anything else at checkout?"
+>
+> **Interviewer:** "Yes. We lowered the free delivery limit from ₹999 to ₹499."
+>
+> **You:** "That fits. Customers don't need to fill their cart any more, so they place smaller orders more often. Total items sold are 3,00,000 in both periods, so we're sending the same items in 20,000 more deliveries. What does each delivery cost us?"
+>
+> **Interviewer:** "₹60."
+>
+> **You:** "Then we spent about ₹12 lakh more on delivery and earned no extra revenue. If product margins are the same, profit is down by about ₹12 lakh this quarter."
+>
+> **Interviewer:** "So what would you recommend?"
+>
+> **You:** "I'd test a higher limit, for example ₹799, in a few cities and compare them with cities that stay at ₹499. I'd track orders, items per order, delivery cost and profit per order. Before changing it everywhere, I'd also check whether the lower limit brought in new customers who keep buying, because that could be worth the extra cost."
+
+### The numbers
+
+| | Last year | This year | Change |
+|---|---:|---:|---:|
+| Orders | 1,00,000 | 1,20,000 | +20% |
+| Items per order | 3 | 2.5 | −17% |
+| Average price per item | ₹400 | ₹400 | 0% |
+| Average order value | ₹1,200 | ₹1,000 | −17% |
+| **Revenue** | **₹12 crore** | **₹12 crore** | **0%** |
+| **Total items** | **3,00,000** | **3,00,000** | **0%** |
+| Delivery cost at ₹60 | ₹60 lakh | ₹72 lakh | +₹12 lakh |
+
+### Correct answer (say this)
+
+"If orders are up and revenue is flat, average order value fell. I'd check three reasons: more discounts, customers buying cheaper products, or fewer items per order.
+
+I'd split average order value into items per order and average price per item, and segment it by product, channel and customer type. Then I'd look for what changed, such as a promotion, a new low-price product or a lower free delivery limit.
+
+Whether it's a problem depends on profit. More orders also mean more delivery and handling cost, so I'd compare the extra profit with the extra cost before recommending anything."
+
+### Follow-ups
+- **When is the lower limit a good decision?** "When the extra profit is more than the extra delivery cost. At a 40% margin, we'd need about ₹30 lakh of extra revenue, or 2.5%, to cover ₹12 lakh."
+- **What if average price per item had fallen instead?** "Then I'd check discounts first, and if they didn't change, product mix."
+- **How do you know the delivery limit caused it?** "I'd check that basket size fell right after the change, and that more orders now fall between ₹499 and ₹999. The city test would confirm it."

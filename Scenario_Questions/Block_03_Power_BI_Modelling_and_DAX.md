@@ -230,3 +230,81 @@ Both are about **query speed**. Calculated columns are about **memory and refres
 - **Does removing visuals make the file smaller?** "Not really. It makes the page load faster, because fewer queries run. File size comes from the data."
 - **What if the source is slow?** "I'd check that Power Query steps fold back to the source, filter early, load only the columns I need, and use incremental refresh for large tables."
 - **When would you keep a calculated column?** "When users need it on a slicer or axis and I can't create it in the source or Power Query."
+
+---
+
+## SC10. Explain VALUES, DISTINCT, HASONEVALUE and SELECTEDVALUE, with examples
+
+### Correct answer (say this)
+
+"VALUES and DISTINCT both return a table of unique values. The difference is that VALUES also includes the blank row Power BI adds when the fact table has keys missing from the dimension.
+
+HASONEVALUE returns true or false: is exactly one value visible in this column? SELECTEDVALUE returns that one value, or a default if there are none or several.
+
+I use VALUES to loop over what's visible, DISTINCT to count real members, HASONEVALUE to hide results on the total row, and SELECTEDVALUE for dynamic titles."
+
+**Remember:** list → list without the extra blank → yes or no → the one value or a default.
+
+### Side by side
+
+| Function | Returns | Use it for |
+|---|---|---|
+| `VALUES ( column )` | A table of unique values, plus the blank row for unmatched keys | Looping over visible values |
+| `DISTINCT ( column )` | A table of unique values, without that extra blank row | Counting real members |
+| `HASONEVALUE ( column )` | TRUE or FALSE | Hiding a result on the total row |
+| `SELECTEDVALUE ( column, default )` | One value, or the default | Dynamic titles, what-if slicers |
+
+### One example for all four
+
+The Customers table has regions North, South and East.
+
+| Slicer | VALUES | HASONEVALUE | SELECTEDVALUE with "All Regions" |
+|---|---|---|---|
+| Nothing selected | North, South, East | FALSE | All Regions |
+| North | North | TRUE | North |
+| North and South | North, South | FALSE | All Regions |
+
+If some sales belong to a customer who isn't in the Customers table, VALUES also returns a blank row when nothing is selected. DISTINCT doesn't.
+
+### DAX
+
+```dax
+-- VALUES: average sales per visible city
+Avg Sales per City = AVERAGEX ( VALUES ( Customers[City] ), [Total Sales] )
+
+-- DISTINCT: count real products
+Real Products = COUNTROWS ( DISTINCT ( Products[ProductKey] ) )
+
+-- HASONEVALUE: show the rank on each region, not on the total
+Region Rank =
+IF (
+    HASONEVALUE ( Customers[Region] ),
+    RANKX ( ALL ( Customers[Region] ), [Total Sales] )
+)
+
+-- SELECTEDVALUE: dynamic title
+Report Title = "Sales for " & SELECTEDVALUE ( Customers[Region], "All Regions" )
+```
+
+### The conversation
+
+> **Interviewer:** "What's the difference between VALUES and DISTINCT?"
+>
+> **You:** "Both return a table of unique values. VALUES adds a blank row if the fact table has keys that don't exist in the dimension. DISTINCT doesn't."
+>
+> **Interviewer:** "VALUES gives 101 products and DISTINCT gives 100. What does that tell you?"
+>
+> **You:** "Some sales have a product key that isn't in the Products table. It's a data quality problem, so I'd fix the Products table instead of hiding the blank."
+>
+> **Interviewer:** "I want the title to show the selected region, or 'All Regions' if nothing is selected."
+>
+> **You:** "I'd use SELECTEDVALUE with 'All Regions' as the default."
+>
+> **Interviewer:** "And if the user picks two regions?"
+>
+> **You:** "It also shows 'All Regions', which would be misleading. If users can pick several, I'd use CONCATENATEX to list the names."
+
+### Follow-ups
+- **How are HASONEVALUE and SELECTEDVALUE related?** "SELECTEDVALUE is a short form of: IF HASONEVALUE, return VALUES, otherwise return the default."
+- **Does SELECTEDVALUE change the filters?** "No. It only reads what's selected. To remove filters I'd use ALL or REMOVEFILTERS."
+- **Does DISTINCT ignore blanks?** "Only the extra blank row that Power BI adds. If the column itself has a blank value, DISTINCT still returns it."

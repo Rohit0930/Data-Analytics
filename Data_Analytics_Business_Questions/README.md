@@ -1,5 +1,13 @@
-# Data Analytics and Business Questions
+# Business Case Questions
 
-Prepare business case studies, KPI interpretation, root-cause analysis, marketing funnels, subscription revenue metrics, and data-driven recommendations.
+"This number moved, why?" and business decision questions. Each one has the interviewer conversation (what to ask, what they may answer), the full answer, and likely follow-ups.
 
-Add topic-specific Markdown files in this folder.
+**The six steps:** clarify → check the data → break the number into parts → segment → inside or outside causes → quantify and recommend.
+
+Frameworks for other question types are in [Scenario Questions](../Scenario_Questions/README.md).
+
+| # | Question | File |
+|---|---|---|
+| 1 | What's your process when someone asks why a number moved? | [Business cases](Business_Cases.md#q1-whats-your-process-when-someone-asks-why-a-number-moved) |
+| 2 | Sales went up 20% but profit went down 10%. Why? | [Business cases](Business_Cases.md#q2-sales-went-up-20-but-profit-went-down-10-why) |
+| 3 | Revenue changed. How do you split it into price, volume and mix? | [Business cases](Business_Cases.md#q3-revenue-changed-how-do-you-split-it-into-price-volume-and-mix) |

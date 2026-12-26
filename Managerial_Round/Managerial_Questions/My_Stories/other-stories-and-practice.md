@@ -48,7 +48,7 @@ Everything from the older notes (Oct 2026) that isn't already answered in the st
 2. Airline cancellation rate rises from 8% to 14%.
 3. Revenue grows while NRR falls.
 4. Customer count grows but revenue falls.
-5. Retail sales rise while margin falls.
+5. Retail sales rise while margin falls. (Similar, answered: [Business cases, Q2](../../../Data_Analytics_Business_Questions/Business_Cases.md))
 6. Marketing leads grow but opportunities stay flat.
 7. MQLs grow but sourced pipeline falls.
 8. Campaign engagement improves but ROI falls.

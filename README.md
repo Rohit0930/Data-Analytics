@@ -14,3 +14,4 @@ Personal knowledge base for SQL, Python, Power BI and interview preparation
 
 ## Scenario practice
 - [Scenario Questions](Scenario_Questions/README.md) — real interview scenarios with frameworks and correct answers for revision
+- [Business Case Questions](Data_Analytics_Business_Questions/README.md) — interviewer conversations and correct answers

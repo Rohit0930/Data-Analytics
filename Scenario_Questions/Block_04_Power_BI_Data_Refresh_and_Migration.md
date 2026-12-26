@@ -109,3 +109,83 @@ in
 ### Follow-ups
 - **What if there are hundreds of files?** "I'd combine them in Python or SQL first. Power Query opens every file on each refresh, so it gets slow."
 - **What if the files are on SharePoint?** "I'd use the SharePoint folder connector, so the online refresh doesn't depend on my computer."
+
+---
+
+## SC7. Refresh takes hours, and old records also get updated. How do you use incremental refresh?
+
+### Correct answer (say this)
+
+"Incremental refresh splits the table by date. The first refresh loads everything. After that, only the recent window is refreshed and the older history stays as it is.
+
+The risk is old records. If a 6-month-old order changes and I refresh only the last 30 days, the report misses it. 'Detect data changes' doesn't solve this, because it only checks inside the refresh window.
+
+So I first measure how late the updates arrive, and set the window to cover almost all of them. For anything older, I refresh just the affected partitions, or run a full refresh from time to time. Then I compare monthly totals with the source."
+
+**Remember:** history stays, window refreshes → measure how late changes arrive → handle older changes separately → compare totals.
+
+### Set it up
+1. Create two **Date/Time** parameters named exactly `RangeStart` and `RangeEnd`.
+2. Filter the table with them. Use "equal to" on one side only, or rows on the boundary load twice.
+3. Check **query folding**, so the source does the filtering.
+4. Set the policy, for example: keep 5 years, refresh the last 30 days.
+5. Publish. The first refresh in the Power BI Service loads everything and creates the partitions.
+
+```powerquery
+Filtered = Table.SelectRows(Source, each
+    [OrderDate] >= RangeStart and [OrderDate] < RangeEnd)
+```
+
+### What happens to a changed record?
+
+Policy: keep 5 years, refresh the last 30 days.
+
+| Changed record | Refreshed? |
+|---|---|
+| 10 days old | Yes, it's inside the window |
+| 6 months old, "detect data changes" off | No |
+| 6 months old, "detect data changes" on | **Still no.** It only checks periods inside the window |
+
+**What "detect data changes" really does:** inside the window, it skips the days where nothing changed. It makes the refresh faster. It doesn't look at history.
+
+### How large should the window be? Measure it
+
+```sql
+SELECT CASE WHEN last_updated::date - order_date <= 30 THEN '1. within 30 days'
+            WHEN last_updated::date - order_date <= 90 THEN '2. 31 to 90 days'
+            ELSE '3. more than 90 days' END AS update_delay,
+       COUNT(*) AS records,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM sales
+GROUP BY 1
+ORDER BY 1;
+```
+
+If 99% of the changes arrive within 30 days, use 30 days and handle the other 1% separately.
+
+### The conversation
+
+> **Interviewer:** "Your sales table has 5 years of data and refresh takes 3 hours. Some old records also get updated. What would you do?"
+>
+> **You:** "How old are the records that change? And is there a last-updated column?"
+>
+> **Interviewer:** "Most change within a month, a few after 6 months. Yes, there's a last-updated column."
+>
+> **You:** "Then I'd use incremental refresh: keep 5 years and refresh the last 30 days. That covers most of the changes, and each refresh loads far less data."
+>
+> **Interviewer:** "What about an order from 6 months ago that changes today?"
+>
+> **You:** "The daily refresh would miss it. I'd use the last-updated column to find which old months changed, and refresh only those partitions through the XMLA endpoint, which needs Premium, PPU or Fabric capacity. Without that, I'd schedule a full reload at a quiet time, for example once a month."
+>
+> **Interviewer:** "Why not split the table by last-updated date instead of order date?"
+>
+> **You:** "Because it creates duplicates. The updated row lands in a new partition, and the old copy stays in the old one."
+>
+> **Interviewer:** "How do you know the numbers are right?"
+>
+> **You:** "I compare monthly totals between the source and the model. If an old month differs, I refresh that partition."
+
+### Follow-ups
+- **What about deleted rows?** "They disappear only when their partition is refreshed. I'd ask the source to mark rows as deleted instead of removing them."
+- **What if the query doesn't fold?** "Power BI may read the whole table and filter it afterwards, so refresh stays slow. I'd filter in a SQL view or move the step that breaks folding."
+- **What else would you check for a 3-hour refresh?** "Unused columns, calculated columns, slow source queries and missing indexes."

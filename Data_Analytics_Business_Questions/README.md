@@ -14,3 +14,4 @@ Frameworks for other question types are in [Scenario Questions](../Scenario_Ques
 | 4 | Revenue dropped 15% last month. How would you investigate? | [Business cases](Business_Cases.md#q4-revenue-dropped-15-last-month-how-would-you-investigate) |
 | 5 | The number of orders is up, but revenue is flat. What's happening? | [Business cases](Business_Cases.md#q5-the-number-of-orders-is-up-but-revenue-is-flat-whats-happening) |
 | 6 | Website traffic is up 30%, but sales are flat. Why? | [Business cases](Business_Cases.md#q6-website-traffic-is-up-30-but-sales-are-flat-why) |
+| 7 | Marketing spend went up 50%, but leads went up only 10%. How would you analyse it? | [Business cases](Business_Cases.md#q7-marketing-spend-went-up-50-but-leads-went-up-only-10-how-would-you-analyse-it) |

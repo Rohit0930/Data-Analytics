@@ -195,3 +195,76 @@ WHERE t.test_group = 'target';
 - **Should you count only customers who opened the message?** "No. People who open messages are already more interested. I count everyone in the target group and compare them with everyone in the control group."
 - **What if there was no control group?** "Then I can only estimate. I'd compare with similar customers who weren't messaged, before and after the campaign, say clearly that it's an estimate, and ask for a control group next time."
 - **What could make the result wrong?** "The control group got another campaign, sales were counted for too few days, or customers simply bought earlier than planned. I'd check sales in the weeks after too."
+
+---
+
+## SC19. Message A converted at 5.0% and B at 5.5%. Should we send B to everyone?
+
+### Correct answer (say this)
+
+"B got 550 buyers and A got 500, from 10,000 customers each. That's 50 more, but I'd check whether the gap could be luck before calling B the winner.
+
+A significance test gives a p-value of about 0.11. That's above the usual 0.05, so the result isn't proven. To detect a gap this small reliably, we'd need about 31,000 customers in each group.
+
+I'd recommend running the test at that size. If marketing has to send now and both messages cost the same, choosing B is reasonable, but I'd report it as 'looks better', not 'proven better'."
+
+**Remember:** gap → could it be luck? → p-value → sample size → recommend.
+
+### Why the gap could be luck
+
+Toss a fair coin 10 times and you may get 6 heads. That doesn't prove the coin is unfair. In the same way, two identical messages rarely give exactly the same number of buyers.
+
+| | A | B |
+|---|---:|---:|
+| Customers | 10,000 | 10,000 |
+| Buyers | 500 | 550 |
+| Conversion | 5.0% | 5.5% |
+
+- **p-value 0.11:** if A and B were really equal, we'd still see a gap this big about 11 times in 100.
+- **Likely range for the real gap:** from −0.1 to +1.1 points. It includes zero, so B may not be better at all.
+
+### Python
+
+```python
+from statsmodels.stats.proportion import proportions_ztest, proportion_effectsize
+from statsmodels.stats.power import NormalIndPower
+
+# Is the gap real?
+buyers = [550, 500]          # B, A
+customers = [10_000, 10_000]
+z, p = proportions_ztest(buyers, customers)
+print(round(z, 2), round(p, 3))          # 1.59 0.113
+
+# How many customers do we need in each group?
+effect = proportion_effectsize(0.055, 0.050)
+n = NormalIndPower().solve_power(effect, alpha=0.05, power=0.80)
+print(round(n))                          # about 31,000
+```
+
+### The conversation
+
+> **Interviewer:** "Message A converted at 5.0% and B at 5.5%, with 10,000 customers each. Marketing wants to send B to everyone. What do you say?"
+>
+> **You:** "Were customers split at random, and did both messages go out at the same time?"
+>
+> **Interviewer:** "Yes to both."
+>
+> **You:** "Then it's a fair test. B got 50 more buyers. The p-value is about 0.11, so a gap this big could easily be luck. I wouldn't call B the winner yet."
+>
+> **Interviewer:** "Marketing says 10% more buyers is obviously better."
+>
+> **You:** "It may be. But the real gap could be anywhere from slightly negative to about 1.1 points. If we repeated the test, A could win."
+>
+> **Interviewer:** "So what do we do?"
+>
+> **You:** "Test about 31,000 customers per message, and decide the size before starting. I'd also compare revenue and margin per customer, because B could be bringing smaller orders."
+>
+> **Interviewer:** "We have to send today."
+>
+> **You:** "If they cost the same and have the same offer, send B. The risk is low. I'd keep a part of the list on A, so we keep learning."
+
+### Follow-ups
+- **Can we stop the test as soon as p goes below 0.05?** "No. If I check every day and stop at the first good result, I'll often pick a false winner. I fix the sample size first."
+- **What if p is 0.01, but B costs more?** "Then B is really better at converting, but I still check whether the extra profit covers the extra cost."
+- **Does p = 0.11 mean there's an 89% chance B is better?** "No. It tells me how often I'd see a gap this big if there were no real difference."
+- **Could one bulk order cause the gap?** "Not in conversion, because each customer counts once. It could affect revenue, so I'd check that separately."

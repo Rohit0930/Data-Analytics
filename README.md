@@ -9,7 +9,7 @@ Personal knowledge base for SQL, Python, Power BI and interview preparation
 - [Daily Plan](Daily_Plan/README.md) — open every morning: today's tasks, all plans and progress
 
 ## Other prep
-- [System Design](System_Design/) — mastery guide, question bank, domain questions
+- [System Design](System_Design/) — mastery guide, question bank, domain questions, [worked answers](System_Design/design-answers.md)
 - [Python coach](Python/Coach/) — coach prompt, syntax tracker, revision notes
 
 ## Scenario practice

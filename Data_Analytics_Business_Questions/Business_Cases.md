@@ -366,3 +366,90 @@ Whether it's a problem depends on profit. More orders also mean more delivery an
 - **When is the lower limit a good decision?** "When the extra profit is more than the extra delivery cost. At a 40% margin, we'd need about ₹30 lakh of extra revenue, or 2.5%, to cover ₹12 lakh."
 - **What if average price per item had fallen instead?** "Then I'd check discounts first, and if they didn't change, product mix."
 - **How do you know the delivery limit caused it?** "I'd check that basket size fell right after the change, and that more orders now fall between ₹499 and ₹999. The city test would confirm it."
+
+---
+
+## Q6. Website traffic is up 30%, but sales are flat. Why?
+
+### Questions to ask the interviewer
+
+| Ask | Why it matters |
+|---|---|
+| Compared with which period? | The same month last year avoids seasonality |
+| Is it all channels and regions, or one? | Tells you where to look first |
+| Is the traffic real? | Bots or a tracking change can raise visits with no buyers |
+| Did we launch a new campaign? | It can bring visitors who don't want to buy |
+| Did the website or checkout change? | It can make buying harder |
+
+### Break it down
+
+**Sales = traffic × conversion rate × average order value.** Traffic is up and sales are flat, so conversion rate or average order value must have fallen.
+
+| If conversion fell, there are two main reasons | What to ask for |
+|---|---|
+| A. The visitors changed: the extra people don't want to buy | Visits and orders by traffic source |
+| B. The website changed: buying got harder | Drop-off at each step: product page → cart → checkout → payment |
+
+### The conversation
+
+> **Interviewer:** "Website traffic is up 30%, but sales are flat. Why?"
+>
+> **You:** "Compared with which period, and is it all channels and regions?"
+>
+> **Interviewer:** "This month against the same month last year, for the whole website and all regions."
+>
+> **You:** "Is the traffic real? Any bots or tracking changes?"
+>
+> **Interviewer:** "We checked. The visits are real."
+>
+> **You:** "Sales are traffic times conversion rate times average order value. So conversion or order value must have fallen. Can I see them?"
+>
+> **Interviewer:** "Visits went from 10,00,000 to 13,00,000. Orders stayed at 20,000 and average order value stayed at ₹1,000. Conversion fell from 2% to 1.54%."
+>
+> **You:** "So it's conversion. Either the visitors changed or the website did. Did the website or checkout change, and did we launch a new campaign?"
+>
+> **Interviewer:** "The website is the same, and the drop-off at each step is normal. Marketing launched new Instagram campaigns for ₹15 lakh."
+>
+> **You:** "Can I see visits and orders by source?"
+>
+> **Interviewer:** "Google search and direct are unchanged. Instagram visits went from 2,00,000 to 5,00,000, but its orders stayed at 2,000."
+>
+> **You:** "So all 3,00,000 extra visits came from Instagram and brought no extra orders. Its conversion fell from 1% to 0.4%. Can I see Instagram by campaign, with visits, orders and spend? And how much profit do we earn per order?"
+>
+> **Interviewer:** "We earn ₹400 per order before ad cost. Regular ads: 1,500 orders for ₹4 lakh. New product ads: 400 orders for ₹3 lakh. New giveaway contest: 2,50,000 visits, 100 orders, ₹12 lakh."
+>
+> **You:** "Then I compare cost per order with ₹400. Regular ads cost ₹267, so they make money. Product ads cost ₹750, so they lose money on the first order. The giveaway costs ₹12,000 per order. People came for the prize, not to buy."
+>
+> **Interviewer:** "So what would you recommend?"
+>
+> **You:** "Stop the giveaway. Keep the regular ads, but find out why their orders fell from 2,000 to 1,500, because the new campaigns may be taking the same buyers. For product ads, run a small test and check repeat purchases, because they pay back only if a customer orders about twice. I'd also check the next 30 days, since some people see an ad today and buy later."
+
+### The numbers
+
+| Source | Visits last year | Visits this year | Orders last year | Orders this year |
+|---|---:|---:|---:|---:|
+| Google search | 5,00,000 | 5,00,000 | 12,000 | 12,000 |
+| Direct and email | 3,00,000 | 3,00,000 | 6,000 | 6,000 |
+| Instagram | 2,00,000 | 5,00,000 | 2,000 | 2,000 |
+| **Total** | **10,00,000** | **13,00,000** | **20,000** | **20,000** |
+
+| Instagram campaign | Visits | Orders | Spend | Cost per order | Profit after ads | Decision |
+|---|---:|---:|---:|---:|---:|---|
+| Regular ads | 2,00,000 | 1,500 | ₹4 lakh | ₹267 | +₹2 lakh | Keep; find out why orders fell |
+| New: product ads | 50,000 | 400 | ₹3 lakh | ₹750 | −₹1.4 lakh | Test more |
+| New: giveaway | 2,50,000 | 100 | ₹12 lakh | ₹12,000 | −₹11.6 lakh | Stop |
+
+**Cost per order = spend ÷ orders.** Compare it with the profit earned per order.
+
+### Correct answer (say this)
+
+"If traffic is up and sales are flat, conversion rate or average order value fell. I'd first check that the traffic is real and not bots.
+
+Then I'd look at visits and orders by source, because a new campaign often brings people who don't want to buy. I'd also check each step from product page to payment, in case a website change or a stock problem made buying harder.
+
+If a campaign is the cause, I'd compare its cost per order with the profit per order, and include repeat purchases before deciding. Then I'd move the budget to the campaigns that bring buyers, not just visitors."
+
+### Follow-ups
+- **What if the drop is the same for every source?** "Then it's probably the website, not the visitors. I'd check each checkout step, page speed, prices and stock."
+- **Marketing says the giveaway built awareness. Do you agree?** "Maybe, so I'd test it. If it worked, brand searches, direct visits or later purchases should rise. If none of them do, it didn't pay off."
+- **Why not scale the regular ads now?** "The extra spend usually brings weaker results. I'd raise it in steps and check that cost per order stays below ₹400."

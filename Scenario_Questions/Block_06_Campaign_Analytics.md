@@ -223,6 +223,19 @@ Toss a fair coin 10 times and you may get 6 heads. That doesn't prove the coin i
 - **p-value 0.11:** if A and B were really equal, we'd still see a gap this big about 11 times in 100.
 - **Likely range for the real gap:** from −0.1 to +1.1 points. It includes zero, so B may not be better at all.
 
+### p-value in simple words
+
+**The p-value is how often luck alone would give a gap this big.**
+
+Send the exact same message to two groups of 10,000, and they still won't get the same number of buyers. In about 11 of 100 repeats, the gap is 50 or more, just by luck. That's the p-value of 0.11.
+
+| p-value | Luck does this | Decision |
+|---|---|---|
+| 0.11 (gap of 50) | 11 times in 100 | Could be luck, so not proven |
+| 0.002 (gap of 100) | 2 times in 1,000 | Hard to blame luck, so B is better |
+
+**Easy rule:** small p, trust the gap. Big p, it could be luck. The usual limit is 0.05.
+
 ### Python
 
 ```python
@@ -268,3 +281,69 @@ print(round(n))                          # about 31,000
 - **What if p is 0.01, but B costs more?** "Then B is really better at converting, but I still check whether the extra profit covers the extra cost."
 - **Does p = 0.11 mean there's an 89% chance B is better?** "No. It tells me how often I'd see a gap this big if there were no real difference."
 - **Could one bulk order cause the gap?** "Not in conversion, because each customer counts once. It could affect revenue, so I'd check that separately."
+
+---
+
+## SC20. You ran several campaigns. Which ones do you scale, fix, question or stop?
+
+### Correct answer (say this)
+
+"I don't rank campaigns by total revenue, because that includes people who would have bought anyway. I compare the extra buyers against the control group, and the net profit after cost.
+
+If a campaign brings extra buyers and makes money, I scale it in steps. If it brings extra buyers but loses money, I fix the offer. If revenue is high but there are no extra buyers, I question it. If it brings no extra buyers and loses money, I stop it."
+
+**Remember:** extra buyers first, profit second, total revenue last.
+
+### The decision
+
+| | Makes money | Loses money or breaks even |
+|---|---|---|
+| **Brings extra buyers** | **Scale** in steps | **Fix** the offer or the audience |
+| **No extra buyers** | **Question** it: they may buy anyway | **Stop**, or question it if revenue is large |
+
+### Example
+
+| Campaign | Extra buyers compared with control | Total revenue | Net profit | Decision | Why |
+|---|---:|---:|---:|---|---|
+| Win-back SMS | High | ₹20 lakh | +₹6 lakh | **Scale** | It brings buyers and makes money |
+| 40% off sale | High | ₹60 lakh | −₹2 lakh | **Fix** | The discount is too deep, so each extra sale earns too little |
+| Loyal customer email | Almost zero | ₹90 lakh | About zero | **Question** | Loyal customers buy without the email |
+| Weekly newsletter | Almost zero | ₹5 lakh | −₹1 lakh | **Stop** | No extra buyers, and it loses money |
+
+### How to fix the 40% off sale
+- Test a smaller discount, for example 20%, against 40%
+- Leave out low-margin products
+- Add a minimum order value
+- Don't send it to people who already buy at full price
+
+### How to scale safely
+1. Increase by 20–30%, not 3 times at once.
+2. Keep a control group every time.
+3. Check that the new customers respond as well as the first ones did. The best ones usually respond first.
+
+### The conversation
+
+> **Interviewer:** "The loyal customer email made ₹90 lakh, the most of all four. Shouldn't we scale it?"
+>
+> **You:** "Did the control group buy at the same rate?"
+>
+> **Interviewer:** "Yes, almost the same."
+>
+> **You:** "Then the email isn't causing the ₹90 lakh. Those customers would have bought anyway, so sending more won't bring more sales."
+>
+> **Interviewer:** "So do we stop it?"
+>
+> **You:** "Not yet. I'd test it with a different goal, such as a new product or a bigger basket. If it still adds nothing, I'd stop it."
+>
+> **Interviewer:** "The sale brought many extra buyers but lost ₹2 lakh. What now?"
+>
+> **You:** "The demand is there, but the discount is too deep. I'd test 20% against 40%, and leave out low-margin products. I'd also check whether the new buyers come back at full price, because that could make up the loss."
+>
+> **Interviewer:** "And the win-back SMS?"
+>
+> **You:** "I'd increase it by 20 to 30%, keep a control group, and check that profit per customer stays the same."
+
+### Follow-ups
+- **How do you compare campaigns of different sizes fairly?** "Extra profit per 1,000 customers contacted, over the same number of days after sending."
+- **How do you compare a festive campaign with a normal week?** "I don't compare total sales. I compare each one with its own control group, because the festival affects both groups."
+- **Is a loss always a reason to stop?** "Not if it brings new customers who buy again. I'd check their profit over the next few months first."

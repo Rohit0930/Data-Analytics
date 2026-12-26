@@ -285,3 +285,92 @@ B2 is the Excel number and C2 is the Power BI number. The allowed difference of 
 ### Follow-ups
 - **What if they need it live in one week?** "I'd move the most used report first, with full checks, and move the others after it. I wouldn't skip the comparison."
 - **How do users learn to trust it?** "I show them the side-by-side comparison, and let them drill from a total down to the rows."
+
+---
+
+## SC16. One page of a Power BI report takes 15 seconds to load. What do you do?
+
+### Correct answer (say this)
+
+"I open Performance Analyzer, refresh the page and find the slowest visual. It tells me whether the time goes to the DAX query, to drawing the visual, or to waiting for other visuals.
+
+If it's DAX, I copy the query into DAX Studio and fix the measure: variables instead of repeated calculations, and filters on columns instead of whole tables. If it's the visuals, I reduce how many are on the page and move large tables to a drill-through page.
+
+If the model itself is heavy, I simplify it to a star schema, remove unused columns and use an aggregated table. If it's DirectQuery, I tune the source or move to Import. Then I measure again and check that the totals haven't changed."
+
+**Remember:** find the slowest visual → DAX, visuals or waiting → fix that → measure again.
+
+### What Performance Analyzer tells you
+
+| Where the time goes | What it means | What to fix |
+|---|---|---|
+| DAX query | The measure or model is slow | Rewrite the DAX, reduce the model |
+| Visual display | The visual is heavy to draw | Fewer rows and points, a simpler visual |
+| Other | It's mostly waiting for other visuals | Fewer visuals on the page |
+| Direct query | The source database is slow | Tune the source, or use Import |
+
+### Slow page or slow refresh? Don't mix them
+
+| Slow page (users click and wait) | Slow refresh (data takes hours to load) |
+|---|---|
+| Complex measures | Query folding not working |
+| Too many visuals | Slow source queries |
+| Two-way or many-to-many relationships | Heavy Power Query steps |
+| Very detailed data | Calculated columns |
+
+A large model can cause both. Removing unused columns, splitting date and time, and turning off auto date/time all help.
+
+### DAX fixes
+
+```dax
+-- Slow: works out last year's sales twice
+Growth % =
+DIVIDE (
+    [Total Sales] - CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) ),
+    CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+)
+
+-- Better: works it out once
+Growth % =
+VAR LastYear = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+RETURN
+    DIVIDE ( [Total Sales] - LastYear, LastYear )
+```
+
+```dax
+-- Slow: filters the whole Sales table
+Large Orders = CALCULATE ( [Total Sales], FILTER ( Sales, Sales[Amount] > 1000 ) )
+
+-- Better: filters one column
+Large Orders = CALCULATE ( [Total Sales], KEEPFILTERS ( Sales[Amount] > 1000 ) )
+```
+
+### The conversation
+
+> **Interviewer:** "One page of your report takes 15 seconds to load. What do you do?"
+>
+> **You:** "Is it only this page, and is the model Import or DirectQuery?"
+>
+> **Interviewer:** "Only this page. It's Import."
+>
+> **You:** "Then the source isn't involved when users click. I'd run Performance Analyzer and look for the slowest visual."
+>
+> **Interviewer:** "The page has 14 visuals. One table takes 11 seconds, and almost all of it is the DAX query."
+>
+> **You:** "So I'd start with that table, not the whole model. I'd copy its query into DAX Studio and look at the measure. Does it repeat a calculation or filter the whole Sales table?"
+>
+> **Interviewer:** "It works out last year's sales twice, and filters the whole Sales table."
+>
+> **You:** "I'd store last year's sales in a variable and filter only the column it needs. Then I'd ask if users need every row. If not, I'd show the top 20 and move the details to a drill-through page."
+>
+> **Interviewer:** "And the other 13 visuals?"
+>
+> **You:** "Each one sends its own query. I'd combine the cards and keep only what supports the decision this page is for."
+>
+> **Interviewer:** "How do you know it worked?"
+>
+> **You:** "I run Performance Analyzer again, compare before and after, and check that the totals are the same. My target is under 3 seconds."
+
+### Follow-ups
+- **What if every page is slow?** "Then it's probably the model. I'd use VertiPaq Analyzer to find the biggest columns, and check the relationships."
+- **What if it's fast on my computer but slow online?** "I'd check the capacity load, how many people use it at the same time, row-level security and the network."

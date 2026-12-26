@@ -11,3 +11,4 @@ Frameworks for other question types are in [Scenario Questions](../Scenario_Ques
 | 1 | What's your process when someone asks why a number moved? | [Business cases](Business_Cases.md#q1-whats-your-process-when-someone-asks-why-a-number-moved) |
 | 2 | Sales went up 20% but profit went down 10%. Why? | [Business cases](Business_Cases.md#q2-sales-went-up-20-but-profit-went-down-10-why) |
 | 3 | Revenue changed. How do you split it into price, volume and mix? | [Business cases](Business_Cases.md#q3-revenue-changed-how-do-you-split-it-into-price-volume-and-mix) |
+| 4 | Revenue dropped 15% last month. How would you investigate? | [Business cases](Business_Cases.md#q4-revenue-dropped-15-last-month-how-would-you-investigate) |

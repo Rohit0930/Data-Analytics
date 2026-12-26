@@ -453,3 +453,90 @@ If a campaign is the cause, I'd compare its cost per order with the profit per o
 - **What if the drop is the same for every source?** "Then it's probably the website, not the visitors. I'd check each checkout step, page speed, prices and stock."
 - **Marketing says the giveaway built awareness. Do you agree?** "Maybe, so I'd test it. If it worked, brand searches, direct visits or later purchases should rise. If none of them do, it didn't pay off."
 - **Why not scale the regular ads now?** "The extra spend usually brings weaker results. I'd raise it in steps and check that cost per order stays below ₹400."
+
+---
+
+## Q7. Marketing spend went up 50%, but leads went up only 10%. How would you analyse it?
+
+### Questions to ask the interviewer
+
+| Ask | Why it matters |
+|---|---|
+| Compared with which period? | The same quarter last year avoids seasonality |
+| Is it all channels and regions, or one? | Tells you where to look first |
+| When did the campaigns run, and how long do leads take to arrive? | Leads can come weeks after the spend |
+| Is a lead defined the same way in both periods? | A stricter definition lowers the count |
+| How many leads became customers? | More leads isn't the goal; profitable customers are |
+
+### Formulas
+
+| Formula | What it tells you |
+|---|---|
+| Cost per lead = spend ÷ leads | The average cost |
+| Cost per **extra** lead = extra spend ÷ extra leads | Whether the new money worked |
+| Cost per customer = spend ÷ **customers** | Whether the channel is profitable |
+| Cost per **extra** customer = cost per extra lead ÷ conversion rate | Whether to spend more there |
+
+### The conversation
+
+> **Interviewer:** "Marketing spend went up 50%, but leads went up only 10%. How would you analyse it?"
+>
+> **You:** "Which period are we comparing with, and is it all channels and regions?"
+>
+> **Interviewer:** "This quarter against the same quarter last year, everything included."
+>
+> **You:** "When did the campaigns run? If they started late, some leads may not have arrived yet. And is a lead counted the same way in both years?"
+>
+> **Interviewer:** "They ran all quarter, leads come within a week, and the definition is the same."
+>
+> **You:** "Then cost per lead went up. Can I see spend and leads for both years?"
+>
+> **Interviewer:** "Spend went from ₹40 lakh to ₹60 lakh. Leads went from 10,000 to 11,000."
+>
+> **You:** "So average cost per lead rose from ₹400 to ₹545. But the extra ₹20 lakh brought only 1,000 extra leads, so each extra lead cost ₹2,000. Can I see it by channel?"
+>
+> **Interviewer:** "Google search went from ₹20 to ₹22 lakh, and 5,000 to 5,400 leads. Facebook went from ₹12 to ₹28 lakh, and 4,000 to 4,500 leads. LinkedIn went from ₹8 to ₹10 lakh, and 1,000 to 1,100 leads."
+>
+> **You:** "Each extra lead cost ₹500 on Google, ₹2,000 on LinkedIn and ₹3,200 on Facebook. Facebook took ₹16 lakh of the extra ₹20 lakh and brought only 500 leads. Before moving money, how many leads became customers in each channel, and what do we earn per customer?"
+>
+> **Interviewer:** "Google 540, Facebook 90, LinkedIn 220. We earn ₹10,000 per customer before ad cost. Conversion for Google and LinkedIn is the same as last year, but Facebook had 160 customers last year."
+>
+> **You:** "Then cost per customer is about ₹4,100 on Google, ₹4,500 on LinkedIn and ₹31,100 on Facebook. Google and LinkedIn make money. Facebook loses about ₹21,000 on each customer, and it brought fewer customers after we more than doubled the spend."
+>
+> **Interviewer:** "So what would you recommend?"
+>
+> **You:** "Bring Facebook back to last year's ₹12 lakh, when it made a small profit, and check what changed in its audience and ads. Move part of the saving to Google in steps, because an extra customer there costs about ₹5,000. Keep LinkedIn at its current level. It's profitable on average, but an extra customer already costs about ₹10,000, which is all we earn from one. I'd track cost per customer by channel each week."
+
+### The numbers
+
+| Channel | Extra spend | Extra leads | Cost per lead last year | Cost per extra lead |
+|---|---:|---:|---:|---:|
+| Google search | ₹2 lakh | 400 | ₹400 | ₹500 |
+| Facebook | ₹16 lakh | 500 | ₹300 | ₹3,200 |
+| LinkedIn | ₹2 lakh | 100 | ₹800 | ₹2,000 |
+
+| Channel, this year | Spend | Customers | Cost per customer | Profit after ads | Cost per extra customer | Decision |
+|---|---:|---:|---:|---:|---:|---|
+| Google search | ₹22 lakh | 540 | ₹4,074 | +₹32 lakh | ₹5,000 | Scale in steps |
+| Facebook | ₹28 lakh | 90 | ₹31,111 | −₹19 lakh | Customers fell | Cut back to ₹12 lakh |
+| LinkedIn | ₹10 lakh | 220 | ₹4,545 | +₹12 lakh | ₹10,000 | Keep, don't add |
+
+| Whole business | Last year | This year |
+|---|---:|---:|
+| Customers | 860 | 850 |
+| Profit after ads | ₹46 lakh | ₹25 lakh |
+
+**The headline:** we spent ₹20 lakh more, got 10 fewer customers, and earned ₹21 lakh less.
+
+### Correct answer (say this)
+
+"Cost per lead went up sharply. I'd break spend and leads down by channel and look at the cost of each extra lead, because the average hides how the new money performed. Usually one or two channels are saturated, so each extra rupee brings fewer leads.
+
+Then I'd check quality: how many leads became customers, and cost per customer compared with the profit per customer.
+
+I'd move budget in steps from the saturated channel to the one where an extra customer still costs much less than we earn, and track cost per customer every week."
+
+### Follow-ups
+- **LinkedIn has expensive leads. Is it a bad channel?** "No. Its leads cost more, but 20% become customers, so cost per customer is close to Google's."
+- **Then why not put more money in LinkedIn?** "Because the last money we added brought customers at about ₹10,000 each, and we earn ₹10,000. More spend there would add no profit."
+- **Would you stop Facebook completely?** "No. At ₹12 lakh last year it brought 160 customers and made about ₹4 lakh. The problem is the extra spend."
